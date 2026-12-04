@@ -1,3 +1,5 @@
+import type { InternalAxiosRequestConfig } from 'axios';
+
 import { createClient } from './generated/client';
 
 const TOKEN_ENDPOINT = '/oauth2/access_token';
@@ -13,9 +15,10 @@ export interface OAuth2Options {
 export type Client = ReturnType<typeof createClient>;
 
 /**
- * Fetches and caches a JWT from the LMS OAuth2 endpoint, refreshing it
- * `refreshBufferSeconds` before expiry. Open edX expects the "JWT" prefix,
- * not "Bearer".
+ * Fetches and caches a JWT from the LMS OAuth2 endpoint, fetching a new one
+ * `refreshBufferSeconds` before expiry. Clients made here ask for the current
+ * token on every request, so one can be held for longer than a token lives.
+ * Open edX expects the "JWT" prefix, not "Bearer".
  */
 export class OAuth2ClientCredentials {
   private readonly lmsUrl: string;
@@ -37,7 +40,7 @@ export class OAuth2ClientCredentials {
     this.clientId = options.clientId;
     this.clientSecret = options.clientSecret;
     this.studioUrl = (options.studioUrl ?? '').replace(/\/+$/, '');
-    this.refreshBufferSeconds = options.refreshBufferSeconds ?? 60;
+    this.refreshBufferSeconds = options.refreshBufferSeconds ?? 600;
   }
 
   private async fetchToken(): Promise<void> {
@@ -70,16 +73,23 @@ export class OAuth2ClientCredentials {
     return this.token as string;
   }
 
+  /**
+   * Returns a client for `baseUrl`. A request interceptor sets the
+   * `Authorization` header from `getToken()` on each request, so the token is
+   * looked up when a request is made, not when the client is created. The
+   * first token is fetched here, so bad credentials fail early.
+   */
   async getClient(baseUrl: string, headers: Record<string, string> = {}): Promise<Client> {
-    const token = await this.getToken();
-    return createClient({
+    await this.getToken();
+    const client = createClient({
       baseURL: baseUrl.replace(/\/+$/, ''),
-      headers: {
-        Accept: 'application/json',
-        Authorization: `JWT ${token}`,
-        ...headers,
-      },
+      headers: { Accept: 'application/json', ...headers },
     });
+    client.instance.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
+      config.headers.set('Authorization', `JWT ${await this.getToken()}`);
+      return config;
+    });
+    return client;
   }
 
   /**

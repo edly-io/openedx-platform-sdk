@@ -1,4 +1,7 @@
+import type { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
+
 import { OAuth2ClientCredentials } from '../auth';
+import type { Client } from '../auth';
 
 const OPTS = {
   lmsUrl: 'https://lms.example.com/',
@@ -13,6 +16,17 @@ function mockTokenResponse(token = 'tok-1', expiresIn = 3600) {
     status: 200,
     json: async () => ({ access_token: token, expires_in: expiresIn }),
   } as Response;
+}
+
+/** Send one request through `client` without the network and return its Authorization header. */
+async function authorizationSent(client: Client): Promise<string | undefined> {
+  let sent: string | undefined;
+  client.instance.defaults.adapter = async (config: InternalAxiosRequestConfig): Promise<AxiosResponse> => {
+    sent = config.headers.get('Authorization') as string | undefined;
+    return { data: {}, status: 200, statusText: 'OK', headers: {}, config };
+  };
+  await client.get({ url: '/api/example/' });
+  return sent;
 }
 
 describe('OAuth2ClientCredentials', () => {
@@ -66,17 +80,56 @@ describe('OAuth2ClientCredentials', () => {
     await expect(auth.getToken()).rejects.toThrow('HTTP 401');
   });
 
-  it('builds a studio client with the JWT prefix', async () => {
+  it('defaults the refresh buffer to ten minutes', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce(mockTokenResponse('tok-1', 500))
+      .mockResolvedValueOnce(mockTokenResponse('tok-2', 3600));
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    const auth = new OAuth2ClientCredentials(OPTS);
+    expect(await auth.getToken()).toBe('tok-1');
+    expect(await auth.getToken()).toBe('tok-2');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('sends the JWT on each request rather than fixing it at client creation', async () => {
     global.fetch = jest.fn().mockResolvedValue(mockTokenResponse()) as unknown as typeof fetch;
 
     const auth = new OAuth2ClientCredentials(OPTS);
     const client = await auth.getStudioClient();
 
-    expect(client).toBeDefined();
-    expect(client.getConfig().headers).toMatchObject({
-      Authorization: 'JWT tok-1',
-      Accept: 'application/json',
-    });
+    expect(client.getConfig().headers).toMatchObject({ Accept: 'application/json' });
+    expect(client.getConfig().headers).not.toHaveProperty('Authorization');
+    expect(await authorizationSent(client)).toBe('JWT tok-1');
+  });
+
+  it('fetches a new token for a held client once the old one nears expiry', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce(mockTokenResponse('tok-1', 3600))
+      .mockResolvedValueOnce(mockTokenResponse('tok-2', 3600));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    const start = Date.now();
+    const now = jest.spyOn(Date, 'now').mockReturnValue(start);
+
+    const auth = new OAuth2ClientCredentials(OPTS);
+    const client = await auth.getStudioClient();
+    expect(await authorizationSent(client)).toBe('JWT tok-1');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    now.mockReturnValue(start + 3100 * 1000);
+    expect(await authorizationSent(client)).toBe('JWT tok-2');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps caller headers on the client', async () => {
+    global.fetch = jest.fn().mockResolvedValue(mockTokenResponse()) as unknown as typeof fetch;
+
+    const auth = new OAuth2ClientCredentials(OPTS);
+    const client = await auth.getStudioClient({ 'X-Trace': 'abc' });
+
+    expect(client.getConfig().headers).toMatchObject({ 'X-Trace': 'abc' });
   });
 
   it('throws from getStudioClient when studioUrl is missing', async () => {

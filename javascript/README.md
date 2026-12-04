@@ -35,8 +35,11 @@ const lmsClient = await auth.getLmsClient();
 generated path carries its own (`/api/authoring/...`, `/api/enrollment/v2/...`),
 so one client reaches every namespace on its service.
 
-Tokens are fetched with the OAuth2 `client_credentials` grant, sent with the
-`JWT` prefix that OpenedX expects, and refreshed automatically before expiry.
+Tokens are fetched with the OAuth2 `client_credentials` grant and sent with
+the `JWT` prefix that OpenedX expects. Every request asks
+`OAuth2ClientCredentials` for the current token, which is cached and fetched
+again `refreshBufferSeconds` (default 600) before it expires, so a client can
+be kept for as long as the process runs.
 
 ### Use inside an MFE
 
