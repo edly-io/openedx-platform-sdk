@@ -161,3 +161,4 @@ jobs:
           # openedx-platform made in step 2.
           add-paths: |
             openedx_platform_sdk/
+            javascript/src/generated/
