@@ -35,6 +35,8 @@ export class OAuth2ClientCredentials {
 
   private expiresAt = 0;
 
+  private pending: Promise<void> | null = null;
+
   constructor(options: OAuth2Options) {
     this.lmsUrl = options.lmsUrl.replace(/\/+$/, '');
     this.clientId = options.clientId;
@@ -68,7 +70,11 @@ export class OAuth2ClientCredentials {
 
   async getToken(): Promise<string> {
     if (this.token === null || Date.now() / 1000 >= this.expiresAt - this.refreshBufferSeconds) {
-      await this.fetchToken();
+      // Requests that find the token stale at the same time share one fetch.
+      this.pending ??= this.fetchToken().finally(() => {
+        this.pending = null;
+      });
+      await this.pending;
     }
     return this.token as string;
   }

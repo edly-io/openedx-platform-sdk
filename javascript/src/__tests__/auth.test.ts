@@ -93,6 +93,35 @@ describe('OAuth2ClientCredentials', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it('shares one token fetch between concurrent requests', async () => {
+    let resolveFetch: (r: Response) => void = () => {};
+    const fetchMock = jest.fn().mockReturnValue(
+      new Promise<Response>((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    const auth = new OAuth2ClientCredentials(OPTS);
+    const tokens = Promise.all([auth.getToken(), auth.getToken(), auth.getToken()]);
+    resolveFetch(mockTokenResponse());
+
+    expect(await tokens).toEqual(['tok-1', 'tok-1', 'tok-1']);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('fetches again after a failed fetch', async () => {
+    const fetchMock = jest
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 503 })
+      .mockResolvedValueOnce(mockTokenResponse());
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    const auth = new OAuth2ClientCredentials(OPTS);
+    await expect(auth.getToken()).rejects.toThrow('HTTP 503');
+    expect(await auth.getToken()).toBe('tok-1');
+  });
+
   it('sends the JWT on each request rather than fixing it at client creation', async () => {
     global.fetch = jest.fn().mockResolvedValue(mockTokenResponse()) as unknown as typeof fetch;
 
