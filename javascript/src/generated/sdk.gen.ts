@@ -9,9 +9,33 @@ import type {
 } from "./client";
 import { client } from "./client.gen";
 import type {
-  ApiEnrollmentV2CourseRetrieveData,
-  ApiEnrollmentV2CourseRetrieveErrors,
-  ApiEnrollmentV2CourseRetrieveResponses,
+  ApiCohortsV2CoursesCohortsCreateData,
+  ApiCohortsV2CoursesCohortsCreateErrors,
+  ApiCohortsV2CoursesCohortsCreateResponses,
+  ApiCohortsV2CoursesCohortSettingsRetrieveData,
+  ApiCohortsV2CoursesCohortSettingsRetrieveErrors,
+  ApiCohortsV2CoursesCohortSettingsRetrieveResponses,
+  ApiCohortsV2CoursesCohortSettingsUpdateData,
+  ApiCohortsV2CoursesCohortSettingsUpdateErrors,
+  ApiCohortsV2CoursesCohortSettingsUpdateResponses,
+  ApiCohortsV2CoursesCohortsListData,
+  ApiCohortsV2CoursesCohortsListErrors,
+  ApiCohortsV2CoursesCohortsListResponses,
+  ApiCohortsV2CoursesCohortsPartialUpdateData,
+  ApiCohortsV2CoursesCohortsPartialUpdateErrors,
+  ApiCohortsV2CoursesCohortsPartialUpdateResponses,
+  ApiCohortsV2CoursesCohortsRetrieveData,
+  ApiCohortsV2CoursesCohortsRetrieveErrors,
+  ApiCohortsV2CoursesCohortsRetrieveResponses,
+  ApiCohortsV2CoursesCohortsUsersCreateData,
+  ApiCohortsV2CoursesCohortsUsersCreateErrors,
+  ApiCohortsV2CoursesCohortsUsersCreateResponses,
+  ApiCohortsV2CoursesCohortsUsersDestroyData,
+  ApiCohortsV2CoursesCohortsUsersDestroyErrors,
+  ApiCohortsV2CoursesCohortsUsersDestroyResponses,
+  ApiCohortsV2CoursesCohortsUsersListData,
+  ApiCohortsV2CoursesCohortsUsersListErrors,
+  ApiCohortsV2CoursesCohortsUsersListResponses,
   ApiEnrollmentV2CoursesRetrieveData,
   ApiEnrollmentV2CoursesRetrieveErrors,
   ApiEnrollmentV2CoursesRetrieveResponses,
@@ -30,17 +54,8 @@ import type {
   ApiEnrollmentV2EnrollmentListData,
   ApiEnrollmentV2EnrollmentListErrors,
   ApiEnrollmentV2EnrollmentListResponses,
-  ApiEnrollmentV2EnrollmentRetrieve2Data,
-  ApiEnrollmentV2EnrollmentRetrieve2Errors,
-  ApiEnrollmentV2EnrollmentRetrieve2Responses,
-  ApiEnrollmentV2EnrollmentRetrieveData,
-  ApiEnrollmentV2EnrollmentRetrieveErrors,
-  ApiEnrollmentV2EnrollmentRetrieveResponses,
   ApiEnrollmentV2EnrollmentsListData,
   ApiEnrollmentV2EnrollmentsListErrors,
-  ApiEnrollmentV2EnrollmentsListLegacyData,
-  ApiEnrollmentV2EnrollmentsListLegacyErrors,
-  ApiEnrollmentV2EnrollmentsListLegacyResponses,
   ApiEnrollmentV2EnrollmentsListResponses,
   ApiEnrollmentV2EnrollmentsRetrieveData,
   ApiEnrollmentV2EnrollmentsRetrieveErrors,
@@ -51,24 +66,48 @@ import type {
   ApiEnrollmentV2RolesRetrieveData,
   ApiEnrollmentV2RolesRetrieveErrors,
   ApiEnrollmentV2RolesRetrieveResponses,
-  V1CoursesYoutubeTranscriptChecksListData,
-  V1CoursesYoutubeTranscriptChecksListErrors,
-  V1CoursesYoutubeTranscriptChecksListResponses,
+  V1CoursesAdvancedSettingsPartialUpdateData,
+  V1CoursesAdvancedSettingsPartialUpdateErrors,
+  V1CoursesAdvancedSettingsPartialUpdateResponses,
+  V1CoursesAdvancedSettingsRetrieveData,
+  V1CoursesAdvancedSettingsRetrieveErrors,
+  V1CoursesAdvancedSettingsRetrieveResponses,
+  V1CoursesCustomPageOrderUpdateData,
+  V1CoursesCustomPageOrderUpdateErrors,
+  V1CoursesCustomPageOrderUpdateResponses,
+  V1CoursesLinkCheckCreateData,
+  V1CoursesLinkCheckCreateErrors,
+  V1CoursesLinkCheckCreateResponses,
+  V1CoursesLinkCheckRetrieveData,
+  V1CoursesLinkCheckRetrieveErrors,
+  V1CoursesLinkCheckRetrieveResponses,
+  V1CoursesPreviousRunLinkUpdateCreateData,
+  V1CoursesPreviousRunLinkUpdateCreateErrors,
+  V1CoursesPreviousRunLinkUpdateCreateResponses,
+  V1CoursesPreviousRunLinkUpdateRetrieveData,
+  V1CoursesPreviousRunLinkUpdateRetrieveErrors,
+  V1CoursesPreviousRunLinkUpdateRetrieveResponses,
+  V1CoursesVideosCreateData,
+  V1CoursesVideosCreateErrors,
+  V1CoursesVideosCreateResponses,
+  V1CoursesVideosDestroyData,
+  V1CoursesVideosDestroyErrors,
+  V1CoursesVideosDestroyResponses,
+  V1CoursesVideosListData,
+  V1CoursesVideosListErrors,
+  V1CoursesVideosListResponses,
+  V1CoursesVideosRetrieveData,
+  V1CoursesVideosRetrieveErrors,
+  V1CoursesVideosRetrieveResponses,
+  V1CoursesYoutubeTranscriptChecksRetrieveData,
+  V1CoursesYoutubeTranscriptChecksRetrieveErrors,
+  V1CoursesYoutubeTranscriptChecksRetrieveResponses,
   V1CoursesYoutubeTranscriptImportsCreateData,
   V1CoursesYoutubeTranscriptImportsCreateErrors,
   V1CoursesYoutubeTranscriptImportsCreateResponses,
-  V1XblockCreateData,
-  V1XblockCreateErrors,
-  V1XblockCreateResponses,
-  V1XblockDestroyData,
-  V1XblockDestroyErrors,
-  V1XblockDestroyResponses,
-  V1XblockPartialUpdateData,
-  V1XblockPartialUpdateErrors,
-  V1XblockPartialUpdateResponses,
-  V1XblockRetrieveData,
-  V1XblockRetrieveErrors,
-  V1XblockRetrieveResponses,
+  V1CustomPagesListData,
+  V1CustomPagesListErrors,
+  V1CustomPagesListResponses,
   V1XblocksCreateData,
   V1XblocksCreateErrors,
   V1XblocksCreateResponses,
@@ -84,24 +123,33 @@ import type {
   V1XblocksUpdateData,
   V1XblocksUpdateErrors,
   V1XblocksUpdateResponses,
-  V1XblockUpdateData,
-  V1XblockUpdateErrors,
-  V1XblockUpdateResponses,
+  V2CoursesCertificateSettingsRetrieveData,
+  V2CoursesCertificateSettingsRetrieveErrors,
+  V2CoursesCertificateSettingsRetrieveResponses,
+  V2CoursesOutlineRetrieveData,
+  V2CoursesOutlineRetrieveErrors,
+  V2CoursesOutlineRetrieveResponses,
+  V2CoursesRerunDefaultsRetrieveData,
+  V2CoursesRerunDefaultsRetrieveErrors,
+  V2CoursesRerunDefaultsRetrieveResponses,
+  V2CoursesSettingsRetrieveData,
+  V2CoursesSettingsRetrieveErrors,
+  V2CoursesSettingsRetrieveResponses,
   V2CoursesTextbooksListData,
   V2CoursesTextbooksListErrors,
   V2CoursesTextbooksListResponses,
+  V2CoursesVideosArchiveCreateData,
+  V2CoursesVideosArchiveCreateErrors,
+  V2CoursesVideosArchiveCreateResponses,
   V2CoursesVideoSettingsRetrieveData,
   V2CoursesVideoSettingsRetrieveErrors,
   V2CoursesVideoSettingsRetrieveResponses,
-  V3AuthoringGradingPartialUpdateData,
-  V3AuthoringGradingPartialUpdateErrors,
-  V3AuthoringGradingPartialUpdateResponses,
-  V3CourseDetailsRetrieveData,
-  V3CourseDetailsRetrieveErrors,
-  V3CourseDetailsRetrieveResponses,
-  V3CourseDetailsUpdateData,
-  V3CourseDetailsUpdateErrors,
-  V3CourseDetailsUpdateResponses,
+  V2CoursesVideoUsagesRetrieveData,
+  V2CoursesVideoUsagesRetrieveErrors,
+  V2CoursesVideoUsagesRetrieveResponses,
+  V2HelpUrlsRetrieveData,
+  V2HelpUrlsRetrieveErrors,
+  V2HelpUrlsRetrieveResponses,
   V3CoursesDetailsRetrieveData,
   V3CoursesDetailsRetrieveErrors,
   V3CoursesDetailsRetrieveResponses,
@@ -111,28 +159,20 @@ import type {
   V3CoursesGradingPartialUpdateData,
   V3CoursesGradingPartialUpdateErrors,
   V3CoursesGradingPartialUpdateResponses,
+  V3CoursesGradingRetrieveData,
+  V3CoursesGradingRetrieveErrors,
+  V3CoursesGradingRetrieveResponses,
   V3HomeCoursesRetrieveData,
   V3HomeCoursesRetrieveErrors,
-  V3HomeCoursesRetrieveLegacyData,
-  V3HomeCoursesRetrieveLegacyErrors,
-  V3HomeCoursesRetrieveLegacyResponses,
   V3HomeCoursesRetrieveResponses,
   V3HomeLibrariesRetrieveData,
   V3HomeLibrariesRetrieveErrors,
-  V3HomeLibrariesRetrieveLegacyData,
-  V3HomeLibrariesRetrieveLegacyErrors,
-  V3HomeLibrariesRetrieveLegacyResponses,
   V3HomeLibrariesRetrieveResponses,
   V3HomeRetrieveData,
-  V3HomeRetrieveLegacyData,
-  V3HomeRetrieveLegacyResponses,
   V3HomeRetrieveResponses,
   V4CoursesRetrieveData,
   V4CoursesRetrieveErrors,
   V4CoursesRetrieveResponses,
-  V4HomeCoursesRetrieveData,
-  V4HomeCoursesRetrieveErrors,
-  V4HomeCoursesRetrieveResponses,
 } from "./types.gen";
 
 export type Options<
@@ -154,22 +194,290 @@ export type Options<
 };
 
 /**
+ * Get a course's advanced settings
+ *
+ * Returns the course's advanced settings keyed by setting name, each with its value, its name as Studio shows it, its help text and whether it is deprecated. By default (view=minimal) the settings course authors edit in Studio are returned; view=full returns every setting of the course. fields narrows the response to the named settings.
+ */
+export const v1CoursesAdvancedSettingsRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesAdvancedSettingsRetrieveData, ThrowOnError>,
+): RequestResult<
+  V1CoursesAdvancedSettingsRetrieveResponses,
+  V1CoursesAdvancedSettingsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CoursesAdvancedSettingsRetrieveResponses,
+    V1CoursesAdvancedSettingsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/advanced_settings/",
+    ...options,
+  });
+
+/**
+ * Change some of a course's advanced settings
+ *
+ * Sets the value of each setting named in the body. Every value is validated before any is stored: when one is refused nothing is changed, and the error's errors member maps the name of each refused setting to a list of messages. A value that breaks one of the course's rules, such as the team size limit or a proctoring rule, is reported with that rule's message. A value that cannot be converted to the setting's type is reported with a message naming the type the setting takes: integer, number, true or false, date and time, list, object or text. Any other refused value is reported as 'The value is not valid for this setting.'. Settings that authors do not edit are ignored, and so are settings the course does not have. Returns the settings course authors edit in Studio, as stored.
+ */
+export const v1CoursesAdvancedSettingsPartialUpdate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesAdvancedSettingsPartialUpdateData, ThrowOnError>,
+): RequestResult<
+  V1CoursesAdvancedSettingsPartialUpdateResponses,
+  V1CoursesAdvancedSettingsPartialUpdateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).patch<
+    V1CoursesAdvancedSettingsPartialUpdateResponses,
+    V1CoursesAdvancedSettingsPartialUpdateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/advanced_settings/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Reorder a course's custom pages
+ *
+ * Puts the course's custom pages in the order of their usage keys in custom_pages. Custom pages left out follow those listed, in their current order; built-in tabs keep their usual places. When a request is refused, nothing is changed. Besides a body that is not an object holding the list custom_pages, a request is refused with 400 and one of these messages: under custom_pages, 'Each item must be the usage key of a custom page.' when an item is not a string holding a usage key, 'Each item must be the usage key of a custom page of this course.' when an item names no custom page of this course, and 'Each custom page may be listed only once.' when a page is named twice; under non_field_errors, 'The custom pages could not be reordered. Their order is unchanged.' when the course's tabs cannot be saved in the new order.
+ */
+export const v1CoursesCustomPageOrderUpdate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesCustomPageOrderUpdateData, ThrowOnError>,
+): RequestResult<
+  V1CoursesCustomPageOrderUpdateResponses,
+  V1CoursesCustomPageOrderUpdateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    V1CoursesCustomPageOrderUpdateResponses,
+    V1CoursesCustomPageOrderUpdateErrors,
+    ThrowOnError
+  >({
+    url: "/api/authoring/v1/courses/{course_key}/custom_page_order/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Get the latest check of a course's links
+ *
+ * Returns the state of the latest link check of the course that the requester may see: their own runs, or anyone's for a superuser. The state is Uninitiated when there is none. The error member of a run that failed is the fixed message 'The link check could not be completed.'. view=full adds the links the run flagged, for a run that succeeded.
+ */
+export const v1CoursesLinkCheckRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesLinkCheckRetrieveData, ThrowOnError>,
+): RequestResult<
+  V1CoursesLinkCheckRetrieveResponses,
+  V1CoursesLinkCheckRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CoursesLinkCheckRetrieveResponses,
+    V1CoursesLinkCheckRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/link_check/",
+    ...options,
+  });
+
+/**
+ * Start a check of a course's links
+ *
+ * Queues a check of every link in the course and returns the state of the queued run. Read the result from this address.
+ */
+export const v1CoursesLinkCheckCreate = <ThrowOnError extends boolean = false>(
+  options: Options<V1CoursesLinkCheckCreateData, ThrowOnError>,
+): RequestResult<
+  V1CoursesLinkCheckCreateResponses,
+  V1CoursesLinkCheckCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    V1CoursesLinkCheckCreateResponses,
+    V1CoursesLinkCheckCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/link_check/",
+    ...options,
+  });
+
+/**
+ * Get the latest update of a course's links to its previous run
+ *
+ * Returns the state of the latest such update of the course that the requester may see: their own runs, or anyone's for a superuser. The state is Uninitiated when there is none. view=full adds the outcome of each link of a run that succeeded; a link that could not be changed carries the fixed message 'The link could not be updated.'.
+ */
+export const v1CoursesPreviousRunLinkUpdateRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesPreviousRunLinkUpdateRetrieveData, ThrowOnError>,
+): RequestResult<
+  V1CoursesPreviousRunLinkUpdateRetrieveResponses,
+  V1CoursesPreviousRunLinkUpdateRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CoursesPreviousRunLinkUpdateRetrieveResponses,
+    V1CoursesPreviousRunLinkUpdateRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/previous_run_link_update/",
+    ...options,
+  });
+
+/**
+ * Start an update of a course's links to its previous run
+ *
+ * Queues a run that changes links to the course's previous run so that they point at this run. With action 'all' every such link is changed; with 'single', the links in data. Returns the state of the queued run; read the result from this address.
+ */
+export const v1CoursesPreviousRunLinkUpdateCreate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V1CoursesPreviousRunLinkUpdateCreateData, ThrowOnError>,
+): RequestResult<
+  V1CoursesPreviousRunLinkUpdateCreateResponses,
+  V1CoursesPreviousRunLinkUpdateCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    V1CoursesPreviousRunLinkUpdateCreateResponses,
+    V1CoursesPreviousRunLinkUpdateCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/previous_run_link_update/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * List the videos of a course
+ *
+ * Returns a paginated list of the videos attached to the course, newest first by default. Transcript details are resolved only for the videos on the requested page.
+ */
+export const v1CoursesVideosList = <ThrowOnError extends boolean = false>(
+  options: Options<V1CoursesVideosListData, ThrowOnError>,
+): RequestResult<
+  V1CoursesVideosListResponses,
+  V1CoursesVideosListErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CoursesVideosListResponses,
+    V1CoursesVideosListErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/videos/",
+    ...options,
+  });
+
+/**
+ * Create upload slots for new course videos
+ *
+ * Registers one video per requested file and returns a short-lived pre-signed URL for each. Upload the file itself with a PUT to that URL; this endpoint does not receive file content. The returned identifiers address the videos from then on.
+ */
+export const v1CoursesVideosCreate = <ThrowOnError extends boolean = false>(
+  options: Options<V1CoursesVideosCreateData, ThrowOnError>,
+): RequestResult<
+  V1CoursesVideosCreateResponses,
+  V1CoursesVideosCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    V1CoursesVideosCreateResponses,
+    V1CoursesVideosCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/videos/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Remove a video from a course
+ *
+ * Detaches the video from the course. The video itself is kept, so it stays available in any other course it is attached to.
+ */
+export const v1CoursesVideosDestroy = <ThrowOnError extends boolean = false>(
+  options: Options<V1CoursesVideosDestroyData, ThrowOnError>,
+): RequestResult<
+  V1CoursesVideosDestroyResponses,
+  V1CoursesVideosDestroyErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).delete<
+    V1CoursesVideosDestroyResponses,
+    V1CoursesVideosDestroyErrors,
+    ThrowOnError
+  >({
+    url: "/api/authoring/v1/courses/{course_key}/videos/{edx_video_id}/",
+    ...options,
+  });
+
+/**
+ * Get one video of a course
+ *
+ * Returns the video attached to the course under the given identifier.
+ */
+export const v1CoursesVideosRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<V1CoursesVideosRetrieveData, ThrowOnError>,
+): RequestResult<
+  V1CoursesVideosRetrieveResponses,
+  V1CoursesVideosRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CoursesVideosRetrieveResponses,
+    V1CoursesVideosRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/courses/{course_key}/videos/{edx_video_id}/",
+    ...options,
+  });
+
+/**
  * Report the transcript availability of a video
  *
  * Reports which transcripts exist for the video named by the `data` parameter, and whether the transcript published on YouTube differs from the stored one.
  */
-export const v1CoursesYoutubeTranscriptChecksList = <
+export const v1CoursesYoutubeTranscriptChecksRetrieve = <
   ThrowOnError extends boolean = false,
 >(
-  options: Options<V1CoursesYoutubeTranscriptChecksListData, ThrowOnError>,
+  options: Options<V1CoursesYoutubeTranscriptChecksRetrieveData, ThrowOnError>,
 ): RequestResult<
-  V1CoursesYoutubeTranscriptChecksListResponses,
-  V1CoursesYoutubeTranscriptChecksListErrors,
+  V1CoursesYoutubeTranscriptChecksRetrieveResponses,
+  V1CoursesYoutubeTranscriptChecksRetrieveErrors,
   ThrowOnError
 > =>
   (options.client ?? client).get<
-    V1CoursesYoutubeTranscriptChecksListResponses,
-    V1CoursesYoutubeTranscriptChecksListErrors,
+    V1CoursesYoutubeTranscriptChecksRetrieveResponses,
+    V1CoursesYoutubeTranscriptChecksRetrieveErrors,
     ThrowOnError
   >({
     responseType: "json",
@@ -203,6 +511,28 @@ export const v1CoursesYoutubeTranscriptImportsCreate = <
       "Content-Type": "application/json",
       ...options.headers,
     },
+  });
+
+/**
+ * List a course's custom pages
+ *
+ * Returns one page of the custom pages of the course named by course_key, in the order learners see them among the course's tabs. Built-in tabs such as progress or wiki are not custom pages and are not listed. A missing course_key, or one that is not the key of a course, is refused with 400 and an error under course_key.
+ */
+export const v1CustomPagesList = <ThrowOnError extends boolean = false>(
+  options: Options<V1CustomPagesListData, ThrowOnError>,
+): RequestResult<
+  V1CustomPagesListResponses,
+  V1CustomPagesListErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V1CustomPagesListResponses,
+    V1CustomPagesListErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v1/custom_pages/",
+    ...options,
   });
 
 /**
@@ -324,6 +654,98 @@ export const v1XblocksUpdate = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * Retrieve a course's certificate settings
+ *
+ * Returns the certificates configured for the course, their signatories, the enrollment modes that can award a certificate, whether the certificates are active, and whether the requester may manage them.
+ */
+export const v2CoursesCertificateSettingsRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V2CoursesCertificateSettingsRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2CoursesCertificateSettingsRetrieveResponses,
+  V2CoursesCertificateSettingsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V2CoursesCertificateSettingsRetrieveResponses,
+    V2CoursesCertificateSettingsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/courses/{course_key}/certificate_settings/",
+    ...options,
+  });
+
+/**
+ * Get a course's outline
+ *
+ * Returns the course outline as a tree of blocks, by default two levels deep: sections and their subsections. A block whose children lie below the requested depth carries children_url, which returns them one level deep. usage_key returns the tree under any container in the course outline, such as a section, subsection or unit. With view=full the response is the whole outline down to units with the course's release date, discussion and proctoring settings, rerun notification and the Studio addresses the outline page links to.
+ */
+export const v2CoursesOutlineRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<V2CoursesOutlineRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2CoursesOutlineRetrieveResponses,
+  V2CoursesOutlineRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V2CoursesOutlineRetrieveResponses,
+    V2CoursesOutlineRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/courses/{course_key}/outline/",
+    ...options,
+  });
+
+/**
+ * Get the values a rerun of a course starts from
+ *
+ * Returns the organization, number, run and name of the course, which a rerun starts from, with whether this site accepts characters outside ASCII in a course key. Only global staff may call it.
+ */
+export const v2CoursesRerunDefaultsRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V2CoursesRerunDefaultsRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2CoursesRerunDefaultsRetrieveResponses,
+  V2CoursesRerunDefaultsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V2CoursesRerunDefaultsRetrieveResponses,
+    V2CoursesRerunDefaultsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/courses/{course_key}/rerun_defaults/",
+    ...options,
+  });
+
+/**
+ * Get a course's Studio settings
+ *
+ * Returns what the Studio settings pages need: whether the about page, enrollment end date and short description are edited in Studio, which site features are on (credit, entrance exams, prerequisite courses, licensing, content experiments), the course's name, about page address, proctored exam settings path and upgrade deadline. view=full adds the language list, the courses the caller may set as prerequisites (while prerequisite courses are on) and the course's credit requirements (for a credit course while credit eligibility is on).
+ */
+export const v2CoursesSettingsRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<V2CoursesSettingsRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2CoursesSettingsRetrieveResponses,
+  V2CoursesSettingsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V2CoursesSettingsRetrieveResponses,
+    V2CoursesSettingsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/courses/{course_key}/settings/",
+    ...options,
+  });
+
+/**
  * List a course's PDF textbooks
  *
  * Returns one page of the course's PDF textbooks, each with its chapters, in the order the course stores them, which is also the order of the course's textbook tabs.
@@ -366,6 +788,80 @@ export const v2CoursesVideoSettingsRetrieve = <
   >({
     responseType: "json",
     url: "/api/authoring/v2/courses/{course_key}/video_settings/",
+    ...options,
+  });
+
+/**
+ * Get where a video is used in a course
+ *
+ * Returns one entry for every video component in the course that plays the video, including components in units that are not published yet. Each entry names the subsection, unit and component, and gives the Studio address of the unit.
+ */
+export const v2CoursesVideoUsagesRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V2CoursesVideoUsagesRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2CoursesVideoUsagesRetrieveResponses,
+  V2CoursesVideoUsagesRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V2CoursesVideoUsagesRetrieveResponses,
+    V2CoursesVideoUsagesRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/courses/{course_key}/video_usages/{edx_video_id}/",
+    ...options,
+  });
+
+/**
+ * Download chosen videos of a course as one zip archive
+ *
+ * Fetches the requested videos of the course and streams them back as a single zip archive. The archive is built for this request only and is not stored. Every address must be one of the course's encoded video files, as the course's video listing reports them, and one the server may fetch: by default an HTTPS address on a public network. A request naming any other address is refused as a whole before anything is fetched. Requests are rate-limited per user.
+ */
+export const v2CoursesVideosArchiveCreate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<V2CoursesVideosArchiveCreateData, ThrowOnError>,
+): RequestResult<
+  V2CoursesVideosArchiveCreateResponses,
+  V2CoursesVideosArchiveCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    V2CoursesVideosArchiveCreateResponses,
+    V2CoursesVideosArchiveCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "blob",
+    url: "/api/authoring/v2/courses/{course_key}/videos_archive/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Retrieve the Studio documentation links
+ *
+ * Returns the documentation link of each Studio page, keyed by help token. The links are the same for every caller; they depend only on the deployment's documentation settings.
+ */
+export const v2HelpUrlsRetrieve = <ThrowOnError extends boolean = false>(
+  options?: Options<V2HelpUrlsRetrieveData, ThrowOnError>,
+): RequestResult<
+  V2HelpUrlsRetrieveResponses,
+  V2HelpUrlsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options?.client ?? client).get<
+    V2HelpUrlsRetrieveResponses,
+    V2HelpUrlsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v2/help_urls/",
     ...options,
   });
 
@@ -418,9 +914,31 @@ export const v3CoursesDetailsUpdate = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * Get a course's grading settings
+ *
+ * Returns the course's grading policy. With view=full the response also lists the graded subsections of each assignment type, the default letter grade names, and the course's credit and proctoring context.
+ */
+export const v3CoursesGradingRetrieve = <ThrowOnError extends boolean = false>(
+  options: Options<V3CoursesGradingRetrieveData, ThrowOnError>,
+): RequestResult<
+  V3CoursesGradingRetrieveResponses,
+  V3CoursesGradingRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    V3CoursesGradingRetrieveResponses,
+    V3CoursesGradingRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/authoring/v3/courses/{course_key}/grading/",
+    ...options,
+  });
+
+/**
  * Update a course's grading settings
  *
- * Partially update the grading settings for the specified course.
+ * Changes the fields present in the body and leaves the others as stored. graders replaces every assignment type. A null grace_period or minimum_grade_credit leaves that field unchanged. Unknown fields are ignored. Returns the stored policy.
  */
 export const v3CoursesGradingPartialUpdate = <
   ThrowOnError extends boolean = false,
@@ -537,333 +1055,233 @@ export const v4CoursesRetrieve = <ThrowOnError extends boolean = false>(
   });
 
 /**
- * Create an xblock
+ * Read the cohort configuration of a course
  *
- * Create a new xblock under a parent block. The ``parent_locator`` field on the request body identifies the parent and (implicitly) the course.
- *
- * @deprecated
+ * Course staff and instructors only.
  */
-export const v1XblockCreate = <ThrowOnError extends boolean = false>(
-  options?: Options<V1XblockCreateData, ThrowOnError>,
-): RequestResult<V1XblockCreateResponses, V1XblockCreateErrors, ThrowOnError> =>
-  (options?.client ?? client).post<
-    V1XblockCreateResponses,
-    V1XblockCreateErrors,
+export const apiCohortsV2CoursesCohortSettingsRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortSettingsRetrieveData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortSettingsRetrieveResponses,
+  ApiCohortsV2CoursesCohortSettingsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ApiCohortsV2CoursesCohortSettingsRetrieveResponses,
+    ApiCohortsV2CoursesCohortSettingsRetrieveErrors,
     ThrowOnError
   >({
     responseType: "json",
-    url: "/api/contentstore/v1/xblock/",
+    url: "/api/cohorts/v2/courses/{course_key}/cohort_settings/",
+    ...options,
+  });
+
+/**
+ * Enable or disable cohorts for a course
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortSettingsUpdate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortSettingsUpdateData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortSettingsUpdateResponses,
+  ApiCohortsV2CoursesCohortSettingsUpdateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).put<
+    ApiCohortsV2CoursesCohortSettingsUpdateResponses,
+    ApiCohortsV2CoursesCohortSettingsUpdateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohort_settings/",
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...options?.headers,
+      ...options.headers,
     },
   });
 
 /**
- * Delete an xblock
+ * List the cohorts of a course
  *
- * Delete an xblock identified by its usage key.
- *
- * @deprecated
+ * Course staff and instructors may call this, and so may the course's discussion administrators, moderators and community TAs.
  */
-export const v1XblockDestroy = <ThrowOnError extends boolean = false>(
-  options: Options<V1XblockDestroyData, ThrowOnError>,
+export const apiCohortsV2CoursesCohortsList = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsListData, ThrowOnError>,
 ): RequestResult<
-  V1XblockDestroyResponses,
-  V1XblockDestroyErrors,
+  ApiCohortsV2CoursesCohortsListResponses,
+  ApiCohortsV2CoursesCohortsListErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ApiCohortsV2CoursesCohortsListResponses,
+    ApiCohortsV2CoursesCohortsListErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/",
+    ...options,
+  });
+
+/**
+ * Create a cohort
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortsCreate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsCreateData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsCreateResponses,
+  ApiCohortsV2CoursesCohortsCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ApiCohortsV2CoursesCohortsCreateResponses,
+    ApiCohortsV2CoursesCohortsCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Read one cohort
+ *
+ * Course staff and instructors may call this, and so may the course's discussion administrators, moderators and community TAs.
+ */
+export const apiCohortsV2CoursesCohortsRetrieve = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsRetrieveData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsRetrieveResponses,
+  ApiCohortsV2CoursesCohortsRetrieveErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ApiCohortsV2CoursesCohortsRetrieveResponses,
+    ApiCohortsV2CoursesCohortsRetrieveErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/",
+    ...options,
+  });
+
+/**
+ * Update a cohort
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortsPartialUpdate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsPartialUpdateData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsPartialUpdateResponses,
+  ApiCohortsV2CoursesCohortsPartialUpdateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).patch<
+    ApiCohortsV2CoursesCohortsPartialUpdateResponses,
+    ApiCohortsV2CoursesCohortsPartialUpdateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * List the learners in a cohort
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortsUsersList = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsUsersListData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsUsersListResponses,
+  ApiCohortsV2CoursesCohortsUsersListErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).get<
+    ApiCohortsV2CoursesCohortsUsersListResponses,
+    ApiCohortsV2CoursesCohortsUsersListErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/",
+    ...options,
+  });
+
+/**
+ * Add learners to a cohort
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortsUsersCreate = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsUsersCreateData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsUsersCreateResponses,
+  ApiCohortsV2CoursesCohortsUsersCreateErrors,
+  ThrowOnError
+> =>
+  (options.client ?? client).post<
+    ApiCohortsV2CoursesCohortsUsersCreateResponses,
+    ApiCohortsV2CoursesCohortsUsersCreateErrors,
+    ThrowOnError
+  >({
+    responseType: "json",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/",
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+  });
+
+/**
+ * Remove a learner from a cohort
+ *
+ * Course staff and instructors only.
+ */
+export const apiCohortsV2CoursesCohortsUsersDestroy = <
+  ThrowOnError extends boolean = false,
+>(
+  options: Options<ApiCohortsV2CoursesCohortsUsersDestroyData, ThrowOnError>,
+): RequestResult<
+  ApiCohortsV2CoursesCohortsUsersDestroyResponses,
+  ApiCohortsV2CoursesCohortsUsersDestroyErrors,
   ThrowOnError
 > =>
   (options.client ?? client).delete<
-    V1XblockDestroyResponses,
-    V1XblockDestroyErrors,
-    ThrowOnError
-  >({ url: "/api/contentstore/v1/xblock/{usage_key_string}/", ...options });
-
-/**
- * Retrieve an xblock
- *
- * Retrieve an xblock (and, by default, its nested tree) by usage key. Supports ADR 0036 ``?view=minimal`` to strip contextual fields, plus the legacy ``?fields=`` type-of-response selector.
- *
- * @deprecated
- */
-export const v1XblockRetrieve = <ThrowOnError extends boolean = false>(
-  options: Options<V1XblockRetrieveData, ThrowOnError>,
-): RequestResult<
-  V1XblockRetrieveResponses,
-  V1XblockRetrieveErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    V1XblockRetrieveResponses,
-    V1XblockRetrieveErrors,
+    ApiCohortsV2CoursesCohortsUsersDestroyResponses,
+    ApiCohortsV2CoursesCohortsUsersDestroyErrors,
     ThrowOnError
   >({
-    responseType: "json",
-    url: "/api/contentstore/v1/xblock/{usage_key_string}/",
-    ...options,
-  });
-
-/**
- * Partially update an xblock
- *
- * Partially update an xblock identified by its usage key. Only the fields present in the request body are updated.
- *
- * @deprecated
- */
-export const v1XblockPartialUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<V1XblockPartialUpdateData, ThrowOnError>,
-): RequestResult<
-  V1XblockPartialUpdateResponses,
-  V1XblockPartialUpdateErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).patch<
-    V1XblockPartialUpdateResponses,
-    V1XblockPartialUpdateErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v1/xblock/{usage_key_string}/",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-
-/**
- * Update an xblock
- *
- * Fully update an xblock identified by its usage key.
- *
- * @deprecated
- */
-export const v1XblockUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<V1XblockUpdateData, ThrowOnError>,
-): RequestResult<V1XblockUpdateResponses, V1XblockUpdateErrors, ThrowOnError> =>
-  (options.client ?? client).put<
-    V1XblockUpdateResponses,
-    V1XblockUpdateErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v1/xblock/{usage_key_string}/",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-
-/**
- * Update a course's grading settings
- *
- * Partially update the grading settings for the specified course.
- *
- * @deprecated
- */
-export const v3AuthoringGradingPartialUpdate = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<V3AuthoringGradingPartialUpdateData, ThrowOnError>,
-): RequestResult<
-  V3AuthoringGradingPartialUpdateResponses,
-  V3AuthoringGradingPartialUpdateErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).patch<
-    V3AuthoringGradingPartialUpdateResponses,
-    V3AuthoringGradingPartialUpdateErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/authoring_grading/{course_key}/",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-
-/**
- * Retrieve a course's details
- *
- * Get an object containing the course details for the specified course. Supports the ADR 0036 ``?view=minimal`` preset and ``?fields=`` explicit field selection (see the parameter descriptions for details).
- *
- * @deprecated
- */
-export const v3CourseDetailsRetrieve = <ThrowOnError extends boolean = false>(
-  options: Options<V3CourseDetailsRetrieveData, ThrowOnError>,
-): RequestResult<
-  V3CourseDetailsRetrieveResponses,
-  V3CourseDetailsRetrieveErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    V3CourseDetailsRetrieveResponses,
-    V3CourseDetailsRetrieveErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/course_details/{course_id}/",
-    ...options,
-  });
-
-/**
- * Update a course's details
- *
- * Update the details for the specified course.
- *
- * @deprecated
- */
-export const v3CourseDetailsUpdate = <ThrowOnError extends boolean = false>(
-  options: Options<V3CourseDetailsUpdateData, ThrowOnError>,
-): RequestResult<
-  V3CourseDetailsUpdateResponses,
-  V3CourseDetailsUpdateErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).put<
-    V3CourseDetailsUpdateResponses,
-    V3CourseDetailsUpdateErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/course_details/{course_id}/",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
-
-/**
- * Get an object containing all courses and libraries on home page.
- *
- * **Example Request**
- *
- * GET /api/contentstore/v3/home/
- * GET /api/contentstore/v3/home/?fields=courses,libraries  (ADR 0036)
- *
- * @deprecated
- */
-export const v3HomeRetrieveLegacy = <ThrowOnError extends boolean = false>(
-  options?: Options<V3HomeRetrieveLegacyData, ThrowOnError>,
-): RequestResult<V3HomeRetrieveLegacyResponses, unknown, ThrowOnError> =>
-  (options?.client ?? client).get<
-    V3HomeRetrieveLegacyResponses,
-    unknown,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/home/",
-    ...options,
-  });
-
-/**
- * Get an object containing all courses.
- *
- * **Example Request**
- *
- * GET /api/contentstore/v3/home/courses/
- *
- * @deprecated
- */
-export const v3HomeCoursesRetrieveLegacy = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<V3HomeCoursesRetrieveLegacyData, ThrowOnError>,
-): RequestResult<
-  V3HomeCoursesRetrieveLegacyResponses,
-  V3HomeCoursesRetrieveLegacyErrors,
-  ThrowOnError
-> =>
-  (options?.client ?? client).get<
-    V3HomeCoursesRetrieveLegacyResponses,
-    V3HomeCoursesRetrieveLegacyErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/home/courses/",
-    ...options,
-  });
-
-/**
- * Get an object containing all libraries on home page.
- *
- * **Example Request**
- *
- * GET /api/contentstore/v3/home/libraries/
- *
- * @deprecated
- */
-export const v3HomeLibrariesRetrieveLegacy = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<V3HomeLibrariesRetrieveLegacyData, ThrowOnError>,
-): RequestResult<
-  V3HomeLibrariesRetrieveLegacyResponses,
-  V3HomeLibrariesRetrieveLegacyErrors,
-  ThrowOnError
-> =>
-  (options?.client ?? client).get<
-    V3HomeLibrariesRetrieveLegacyResponses,
-    V3HomeLibrariesRetrieveLegacyErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v3/home/libraries/",
-    ...options,
-  });
-
-/**
- * List courses for the Studio home page (paginated)
- *
- * Returns a paginated list of all courses available to the logged-in user, with optional filtering and ordering. Supersedes ``GET /api/contentstore/v2/home/courses``.
- *
- * @deprecated
- */
-export const v4HomeCoursesRetrieve = <ThrowOnError extends boolean = false>(
-  options?: Options<V4HomeCoursesRetrieveData, ThrowOnError>,
-): RequestResult<
-  V4HomeCoursesRetrieveResponses,
-  V4HomeCoursesRetrieveErrors,
-  ThrowOnError
-> =>
-  (options?.client ?? client).get<
-    V4HomeCoursesRetrieveResponses,
-    V4HomeCoursesRetrieveErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/contentstore/v4/home/courses/",
-    ...options,
-  });
-
-/**
- * Get enrollment details for a course
- *
- * Returns the course schedule and supported enrollment modes. No authentication required. Use ?include_expired=1 to include expired enrollment modes.
- *
- * @deprecated
- */
-export const apiEnrollmentV2CourseRetrieve = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ApiEnrollmentV2CourseRetrieveData, ThrowOnError>,
-): RequestResult<
-  ApiEnrollmentV2CourseRetrieveResponses,
-  ApiEnrollmentV2CourseRetrieveErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    ApiEnrollmentV2CourseRetrieveResponses,
-    ApiEnrollmentV2CourseRetrieveErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/enrollment/v2/course/{course_id}",
+    url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/{username}/",
     ...options,
   });
 
@@ -941,58 +1359,6 @@ export const apiEnrollmentV2EnrollmentCreate = <
       "Content-Type": "application/json",
       ...options.headers,
     },
-  });
-
-/**
- * Retrieve a user's enrollment in a course
- *
- * Returns the current user's enrollment for the specified course, or the named user's enrollment when invoked with the {username},{course_id} URL form (server-to-server or staff only).
- *
- * @deprecated
- */
-export const apiEnrollmentV2EnrollmentRetrieve = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ApiEnrollmentV2EnrollmentRetrieveData, ThrowOnError>,
-): RequestResult<
-  ApiEnrollmentV2EnrollmentRetrieveResponses,
-  ApiEnrollmentV2EnrollmentRetrieveErrors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    ApiEnrollmentV2EnrollmentRetrieveResponses,
-    ApiEnrollmentV2EnrollmentRetrieveErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/enrollment/v2/enrollment/{course_id}",
-    ...options,
-  });
-
-/**
- * Retrieve a user's enrollment in a course
- *
- * Returns the current user's enrollment for the specified course, or the named user's enrollment when invoked with the {username},{course_id} URL form (server-to-server or staff only).
- *
- * @deprecated
- */
-export const apiEnrollmentV2Enrollment__Retrieve = <
-  ThrowOnError extends boolean = false,
->(
-  options: Options<ApiEnrollmentV2EnrollmentRetrieve2Data, ThrowOnError>,
-): RequestResult<
-  ApiEnrollmentV2EnrollmentRetrieve2Responses,
-  ApiEnrollmentV2EnrollmentRetrieve2Errors,
-  ThrowOnError
-> =>
-  (options.client ?? client).get<
-    ApiEnrollmentV2EnrollmentRetrieve2Responses,
-    ApiEnrollmentV2EnrollmentRetrieve2Errors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/enrollment/v2/enrollment/{username},{course_id}",
-    ...options,
   });
 
 /**
@@ -1105,32 +1471,6 @@ export const apiEnrollmentV2EnrollmentUnenrollCreate = <
       "Content-Type": "application/json",
       ...options?.headers,
     },
-  });
-
-/**
- * List all course enrollments (admin-only, paginated)
- *
- * Admin-only paginated list of CourseEnrollment records, optionally filtered by course_key, course_keys, username, or email, and optionally ordered.
- *
- * @deprecated
- */
-export const apiEnrollmentV2EnrollmentsListLegacy = <
-  ThrowOnError extends boolean = false,
->(
-  options?: Options<ApiEnrollmentV2EnrollmentsListLegacyData, ThrowOnError>,
-): RequestResult<
-  ApiEnrollmentV2EnrollmentsListLegacyResponses,
-  ApiEnrollmentV2EnrollmentsListLegacyErrors,
-  ThrowOnError
-> =>
-  (options?.client ?? client).get<
-    ApiEnrollmentV2EnrollmentsListLegacyResponses,
-    ApiEnrollmentV2EnrollmentsListLegacyErrors,
-    ThrowOnError
-  >({
-    responseType: "json",
-    url: "/api/enrollment/v2/enrollments",
-    ...options,
   });
 
 /**

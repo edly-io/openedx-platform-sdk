@@ -5,6 +5,178 @@ export type ClientOptions = {
 };
 
 /**
+ * * `all` - all
+ * * `single` - single
+ */
+export type ActionEnum = "all" | "single";
+
+/**
+ * One advanced setting of a course, as Studio presents it for editing.
+ */
+export type AdvancedSettingV1 = {
+  /**
+   * Current value of the setting. Its type depends on the setting.
+   */
+  value: unknown;
+  /**
+   * Name of the setting as Studio shows it.
+   */
+  display_name: string;
+  /**
+   * Text explaining what the setting does, or null when the setting has none.
+   */
+  help: string | null;
+  /**
+   * Whether the setting is deprecated.
+   */
+  deprecated: boolean;
+  /**
+   * Whether Studio hides the setting when the course is managed by a publishing service.
+   */
+  hide_on_enabled_publisher: boolean;
+};
+
+/**
+ * The new value of one advanced setting.
+ */
+export type AdvancedSettingUpdateV1 = {
+  /**
+   * New value of the setting. Its type depends on the setting.
+   */
+  value: unknown;
+};
+
+/**
+ * The certificate configuration of one course and the context Studio needs to edit it.
+ */
+export type CertificateSettings = {
+  /**
+   * Studio address that activates or deactivates the course's certificates.
+   */
+  certificate_activation_handler_url: string;
+  /**
+   * Address of the course's certificate preview in the learning site. Null when the course has no mode that awards a certificate.
+   */
+  certificate_web_view_url: string | null;
+  /**
+   * Certificates configured for the course, in stored order.
+   */
+  certificates: Array<ConfiguredCertificate> | null;
+  /**
+   * Slugs of the course's enrollment modes that can award a certificate. The audit mode is excluded.
+   */
+  course_modes: Array<string>;
+  /**
+   * Whether the course has at least one enrollment mode that can award a certificate.
+   */
+  has_certificate_modes: boolean;
+  /**
+   * Whether the course's certificates are active.
+   */
+  is_active: boolean;
+  /**
+   * Whether the requester is a global staff member.
+   */
+  is_global_staff: boolean;
+  /**
+   * Number of the course.
+   */
+  course_number: string;
+  /**
+   * Display name of the course.
+   */
+  course_title: string;
+  /**
+   * Course number shown in place of the course's own number. Null when none is set.
+   */
+  course_number_override: string | null;
+  /**
+   * Whether the requester may change the course's certificate configuration.
+   */
+  readonly can_manage: boolean;
+};
+
+/**
+ * A certificate configured for the course, with its signatories.
+ *
+ * Courses imported from other sources can hold a certificate missing a field.
+ * Such a certificate is returned with ``null`` for the missing value, ``false``
+ * for a missing active flag and an empty signatory list, rather than failing
+ * the whole response.
+ */
+export type ConfiguredCertificate = {
+  /**
+   * Course title printed on the certificate. Absent when none is stored.
+   */
+  course_title?: string;
+  /**
+   * Description of the certificate. Null when the stored certificate has none.
+   */
+  description?: string | null;
+  /**
+   * Whether the certificate was left open for editing in Studio. Absent when none is stored.
+   */
+  editing?: boolean;
+  /**
+   * Identifier of the certificate, unique within its course. Null when the stored certificate has none.
+   */
+  id?: number | null;
+  /**
+   * Whether the certificate is active for the course. False when the stored certificate has no flag.
+   */
+  is_active?: boolean;
+  /**
+   * Name of the certificate. Null when the stored certificate has none.
+   */
+  name?: string | null;
+  /**
+   * People who sign the certificate, in display order. Empty when the stored certificate has none.
+   */
+  signatories?: Array<ConfiguredCertificateSignatory> | null;
+  /**
+   * Version of the certificate's stored schema. Null when the stored certificate has none.
+   */
+  version?: number | null;
+};
+
+/**
+ * A person whose name and signature appear on a configured certificate.
+ *
+ * Courses imported from other sources can hold a signatory missing a field.
+ * Such a signatory is returned with ``null`` for the missing value rather
+ * than failing the whole response.
+ */
+export type ConfiguredCertificateSignatory = {
+  /**
+   * Identifier of the signatory, unique within its certificate. Null when the stored signatory has none.
+   */
+  id?: number | null;
+  /**
+   * Full name of the signatory. Null when the stored signatory has none.
+   */
+  name?: string | null;
+  /**
+   * Organization the signatory represents. Absent when none is stored.
+   */
+  organization?: string;
+  /**
+   * Course asset path of the image of the signatory's signature. Null when the stored signatory has none.
+   */
+  signature_image_path?: string | null;
+  /**
+   * Job title of the signatory. Null when the stored signatory has none.
+   */
+  title?: string | null;
+};
+
+/**
+ * A course's advanced settings, keyed by setting name in the order the course declares them.
+ */
+export type CourseAdvancedSettingsV1 = {
+  [key: string]: AdvancedSettingV1;
+};
+
+/**
  * Serializer for course renders
  */
 export type CourseCommon = {
@@ -95,6 +267,367 @@ export type CourseHomeTabSerializerV2 = {
 };
 
 /**
+ * * `course_content` - course_content
+ * * `course_updates` - course_updates
+ * * `handouts` - handouts
+ * * `custom_pages` - custom_pages
+ */
+export type CourseOptimizerLinkTypeEnum =
+  | "course_content"
+  | "course_updates"
+  | "handouts"
+  | "custom_pages";
+
+/**
+ * The state of a run that has just been queued.
+ */
+export type CourseOptimizerQueuedRunV1 = {
+  /**
+   * State of the run: always Pending, as the run waits to be picked up.
+   *
+   * * `Uninitiated` - Uninitiated
+   * * `Pending` - Pending
+   * * `In Progress` - In Progress
+   * * `Scanning` - Scanning
+   * * `Updating` - Updating
+   * * `Succeeded` - Succeeded
+   * * `Failed` - Failed
+   * * `Canceled` - Canceled
+   * * `Retrying` - Retrying
+   */
+  status: CourseOptimizerStatusEnum;
+};
+
+/**
+ * * `Uninitiated` - Uninitiated
+ * * `Pending` - Pending
+ * * `In Progress` - In Progress
+ * * `Scanning` - Scanning
+ * * `Updating` - Updating
+ * * `Succeeded` - Succeeded
+ * * `Failed` - Failed
+ * * `Canceled` - Canceled
+ * * `Retrying` - Retrying
+ */
+export type CourseOptimizerStatusEnum =
+  | "Uninitiated"
+  | "Pending"
+  | "In Progress"
+  | "Scanning"
+  | "Updating"
+  | "Succeeded"
+  | "Failed"
+  | "Canceled"
+  | "Retrying";
+
+/**
+ * One block of the course outline, with its children down to the requested depth.
+ */
+export type CourseOutline = {
+  /**
+   * Usage key of the block.
+   */
+  id: string;
+  /**
+   * Block type: course, chapter (section), sequential (subsection), vertical (unit), another container such as split_test, or a component such as problem placed directly in a section or subsection.
+   */
+  category: string;
+  /**
+   * Name of the block shown to authors.
+   */
+  display_name: string;
+  /**
+   * Address that returns this block with its children, one level deep. Present instead of children on a container the outline opens whose children lie below the requested depth.
+   */
+  children_url?: string;
+  /**
+   * Child blocks in course order. Present on a container the outline opens when its children lie within the requested depth, and empty when it has none. Units and components carry neither children nor children_url.
+   */
+  children?: Array<CourseOutline>;
+};
+
+/**
+ * Blocks of deprecated types that the course still uses.
+ */
+export type CourseOutlineDeprecatedBlocks = {
+  /**
+   * Deprecated block types enabled in the course's advanced settings.
+   */
+  deprecated_enabled_block_types: Array<string>;
+  /**
+   * One pair per block of a deprecated type: the Studio address of the unit holding it, then the block's name, null when it has none.
+   */
+  blocks: Array<Array<string | null>>;
+  /**
+   * Studio address of the course's advanced settings.
+   */
+  advance_settings_url: string;
+};
+
+/**
+ * The course outline with everything the Studio outline page shows beside it.
+ */
+export type CourseOutlineFull = {
+  /**
+   * Course start date formatted for display, or "Set Date" when no start date is set.
+   */
+  course_release_date: string;
+  /**
+   * The whole outline down to units, as the Studio outline builder produces it: the course block, whose child_info.children holds its sections, and so on down to units and to components placed directly in a section or subsection. child_info is an object with category, display_name and children on the course, sections and subsections, with children only on other containers, and is absent on units and components. By default each block carries the keys that create_xblock_info in cms/djangoapps/contentstore/xblock_storage_handlers/view_handlers.py produces. Operators may replace that builder through the OVERRIDE_CREATE_XBLOCK_INFO setting, and several keys appear or disappear with configuration, so the exact set of keys on a block is not part of this contract.
+   */
+  course_structure: {
+    [key: string]: unknown;
+  };
+  /**
+   * Blocks of deprecated types used in the course.
+   */
+  deprecated_blocks_info: CourseOutlineDeprecatedBlocks;
+  /**
+   * Address where authors give feedback on in-context discussions. Empty when not configured.
+   */
+  discussions_incontext_feedback_url: string;
+  /**
+   * Address of the in-context discussions documentation. Empty when not configured.
+   */
+  discussions_incontext_learnmore_url: string;
+  /**
+   * The course's discussion settings as stored, plus discussion_configuration_url, the address of the discussion configuration page. A course that was never configured carries enable_in_context, enable_graded_units and unit_level_visibility. A configured course may also carry provider_type, provider, posting_restrictions and an object of settings named after its provider.
+   */
+  discussions_settings: {
+    [key: string]: unknown;
+  };
+  /**
+   * The block requested with show and the blocks to expand. Null without show or when no outline block has that key.
+   */
+  initial_state: CourseOutlineInitialState | null;
+  /**
+   * Language the response is written in.
+   */
+  language_code: string;
+  /**
+   * Address of the course in the LMS. Null when no LMS address is configured.
+   */
+  lms_link: string | null;
+  /**
+   * Address of the course's proctored exam settings. Empty when proctoring is not available.
+   */
+  mfe_proctored_exam_settings_url: string;
+  /**
+   * Studio address that dismisses the rerun notification. Null when there is none.
+   */
+  notification_dismiss_url: string | null;
+  /**
+   * Problems found in the course's stored proctoring settings.
+   */
+  proctoring_errors: Array<CourseOutlineProctoringError>;
+  /**
+   * Studio address that reindexes the course for search. Null when search indexing is off or the requester may not reindex the course.
+   */
+  reindex_link: string | null;
+  /**
+   * Identifier of the course rerun status still shown to authors. Null when there is none.
+   */
+  rerun_notification_id: number | null;
+  /**
+   * Studio address of the course's advanced settings.
+   */
+  advance_settings_url: string;
+  /**
+   * Always true: custom relative due dates are always enabled. Deprecated, will be removed.
+   */
+  is_custom_relative_dates_active: boolean;
+  /**
+   * When the course was created. Null when the course has no overview record.
+   */
+  created_on: string | null;
+};
+
+/**
+ * The outline block to scroll to, and the blocks to show expanded with it.
+ */
+export type CourseOutlineInitialState = {
+  /**
+   * Usage key of the block requested with show.
+   */
+  locator_to_show: string;
+  /**
+   * Usage keys of that block and every block below it, in outline order.
+   */
+  expanded_locators: Array<string>;
+};
+
+/**
+ * A problem found in the course's stored proctoring settings.
+ */
+export type CourseOutlineProctoringError = {
+  /**
+   * Name of the advanced setting at fault, such as proctoring_provider.
+   */
+  key: string;
+  /**
+   * Description of the problem, for authors.
+   */
+  message: string;
+  /**
+   * The setting at fault as stored.
+   */
+  model: CourseOutlineProctoringSetting;
+};
+
+/**
+ * The stored advanced setting a proctoring problem was found in.
+ */
+export type CourseOutlineProctoringSetting = {
+  /**
+   * Whether the setting is deprecated.
+   */
+  deprecated: boolean;
+  /**
+   * Name of the setting shown to authors.
+   */
+  display_name: string;
+  /**
+   * Help text shown to authors for the setting.
+   */
+  help: string;
+  /**
+   * Whether the setting is hidden when an external course publisher is enabled.
+   */
+  hide_on_enabled_publisher: boolean;
+  /**
+   * The setting's stored value.
+   */
+  value: string;
+};
+
+export type CourseOutlineRead = CourseOutline | CourseOutlineFull;
+
+/**
+ * The values Studio fills in when an author starts a rerun of a course.
+ */
+export type CourseRerunDefaultsV2 = {
+  /**
+   * Whether this site accepts characters outside ASCII in the organization, number and run of a new course.
+   */
+  allow_unicode_course_id: boolean;
+  /**
+   * Name of the course, which the rerun starts with, or null when the course has none.
+   */
+  display_name: string | null;
+  /**
+   * Course number of the course, which the rerun keeps.
+   */
+  number: string;
+  /**
+   * Organization of the course, which the rerun keeps.
+   */
+  org: string;
+  /**
+   * Run of the course. The rerun needs a different one.
+   */
+  run: string;
+};
+
+/**
+ * What Studio's course settings pages need to know about a course and the site.
+ *
+ * ``credit_requirements``, ``language_options`` and
+ * ``possible_pre_requisite_courses`` are returned only with ``view=full``.
+ */
+export type CourseSettingsV2 = {
+  /**
+   * Whether the course about page is edited in Studio, which it is not when a publishing service manages the course's organization.
+   */
+  about_page_editable: boolean;
+  /**
+   * Whether authors may set the date certificates become available: automatic certificate generation is on and the course is instructor-paced.
+   */
+  can_show_certificate_available_date_field: boolean;
+  /**
+   * Whether content experiments are turned on in the course's advanced settings and installed on the site, so experiment group configurations apply to it.
+   */
+  content_experiments_enabled: boolean;
+  /**
+   * Name of the course, or null when it has none.
+   */
+  course_display_name: string | null;
+  /**
+   * Name of the course, or a name made from its key when it has none.
+   */
+  course_display_name_with_default: string;
+  /**
+   * Whether credit eligibility is turned on for the site.
+   */
+  credit_eligibility_enabled: boolean;
+  /**
+   * The course's credit requirements grouped by namespace, such as grade or proctored_exam. Returned only with view=full, and then only when credit eligibility is on and the course is a credit course.
+   */
+  credit_requirements?: {
+    [key: string]: Array<CreditRequirementV2>;
+  };
+  /**
+   * Whether the extended course details, such as instructors and learning outcomes, are edited for courses of this organization.
+   */
+  enable_extended_course_details: boolean;
+  /**
+   * Whether the caller may change the enrollment end date: global staff always may, others only when no publishing service manages the course's organization.
+   */
+  enrollment_end_editable: boolean;
+  /**
+   * Whether the course offers credit. Always false while credit eligibility is off.
+   */
+  is_credit_course: boolean;
+  /**
+   * Whether entrance exams are turned on for the site.
+   */
+  is_entrance_exams_enabled: boolean;
+  /**
+   * Whether prerequisite courses are turned on for the site.
+   */
+  is_prerequisite_courses_enabled: boolean;
+  /**
+   * Languages a course may be taught in, as [code, name] pairs. Returned only with view=full.
+   */
+  language_options?: Array<[string, string]>;
+  /**
+   * Whether authors may choose the license of course content.
+   */
+  licensing_enabled: boolean;
+  /**
+   * Address learners use to reach the course about page.
+   */
+  lms_link_for_about_page: string;
+  /**
+   * Path, within the authoring app, of the course's proctored exam settings page, or an empty string when that page is not served by the authoring app.
+   */
+  mfe_proctored_exam_settings_url: string;
+  /**
+   * Name of the site.
+   */
+  platform_name: string;
+  /**
+   * Courses the caller may set as prerequisites: every course the caller may view in Studio except this one and courses still being created as reruns, oldest first. Returned only with view=full, and then only when prerequisite courses are on.
+   */
+  possible_pre_requisite_courses?: Array<PrerequisiteCourseV2>;
+  /**
+   * Whether the course's short description is edited in Studio for courses of this organization.
+   */
+  short_description_editable: boolean;
+  /**
+   * Whether to warn that the course is a credit course with no minimum grade for credit set.
+   */
+  show_min_grade_warning: boolean;
+  /**
+   * Whether authors may add HTML to the sidebar of the course about page.
+   */
+  sidebar_html_enabled: boolean;
+  /**
+   * When the course's verified mode stops being sold, or null when it has no such mode or no deadline.
+   */
+  upgrade_deadline: string | null;
+};
+
+/**
  * One PDF textbook of a course, as stored in the course's settings.
  *
  * A stored textbook can lack ``id``, ``chapters`` or ``tab_title``: imported
@@ -118,6 +651,90 @@ export type CourseTextbook = {
    */
   tab_title?: string | null;
 };
+
+/**
+ * One video asset attached to a course.
+ */
+export type CourseVideo = {
+  /**
+   * Identifier of the video.
+   */
+  edx_video_id: string;
+  /**
+   * Original file name the video was uploaded under.
+   */
+  client_video_id: string;
+  /**
+   * Time the video record was created.
+   */
+  created: string | null;
+  /**
+   * Length of the video in seconds; 0 until the video has been processed.
+   */
+  duration: number | null;
+  /**
+   * Processing state of the video, in stable English: for example Uploading, In Progress, Ready, Failed, YouTube Duplicate.
+   */
+  status: string;
+  /**
+   * Details of the processing failure, when the video failed to process.
+   */
+  error_description: string | null;
+  /**
+   * Thumbnail image URL for this video in this course, or null when none is set.
+   */
+  course_video_image_url: string | null;
+  /**
+   * URL of the desktop MP4 encoding, or an empty string when it is not ready.
+   */
+  download_link: string;
+  /**
+   * Size of the desktop MP4 encoding in bytes; 0 when it is not ready.
+   */
+  file_size: number;
+  /**
+   * Language codes the video has transcripts for.
+   */
+  transcripts: Array<string>;
+  /**
+   * Transcription state for courses on the current video workflow, in stable English; empty for courses still using a course video upload token.
+   */
+  transcription_status: string;
+  /**
+   * Transcript download URL keyed by language code.
+   */
+  transcript_urls: {
+    [key: string]: string;
+  };
+};
+
+/**
+ * One video asset, reduced to the fields that identify it.
+ */
+export type CourseVideoMinimal = {
+  /**
+   * Identifier of the video.
+   */
+  edx_video_id: string;
+  /**
+   * Original file name the video was uploaded under.
+   */
+  client_video_id: string;
+  /**
+   * Time the video record was created.
+   */
+  created: string | null;
+  /**
+   * Length of the video in seconds; 0 until the video has been processed.
+   */
+  duration: number | null;
+  /**
+   * Processing state of the video, in stable English: for example Uploading, In Progress, Ready, Failed, YouTube Duplicate.
+   */
+  status: string;
+};
+
+export type CourseVideoRepresentation = CourseVideo | CourseVideoMinimal;
 
 /**
  * The course's video upload and transcript settings.
@@ -181,6 +798,94 @@ export type CourseVideoSettings = {
    * Studio handler addresses and options for transcripts.
    */
   video_transcript_settings: VideoSettingsTranscript;
+};
+
+/**
+ * The places in a course where one video is used.
+ */
+export type CourseVideoUsage = {
+  /**
+   * One entry per video component that references the video, published or not. A component with no parent in the course outline is left out. Empty when no component is listed.
+   */
+  usage_locations: Array<VideoUsageLocation>;
+};
+
+/**
+ * One requirement a learner meets to become eligible for credit in the course.
+ */
+export type CreditRequirementV2 = {
+  /**
+   * Name of the requirement, unique within its namespace.
+   */
+  name: string;
+  /**
+   * Name of the requirement as shown to authors.
+   */
+  display_name: string;
+  /**
+   * What meeting the requirement takes, such as {"min_grade": 0.8} for a grade requirement.
+   */
+  criteria: {
+    [key: string]: unknown;
+  };
+};
+
+/**
+ * One custom page of a course: a tab whose content course authors write.
+ */
+export type CustomPageV1 = {
+  /**
+   * Kind of tab, such as progress, wiki or static_tab for a custom page.
+   */
+  type: string;
+  /**
+   * Default name of this kind of tab, or null for kinds without one, such as custom pages.
+   */
+  title: string | null;
+  /**
+   * Whether course authors may hide the tab from learners.
+   */
+  is_hideable: boolean;
+  /**
+   * Whether the tab is hidden from learners.
+   */
+  is_hidden: boolean;
+  /**
+   * Whether course authors may move the tab among the course's tabs.
+   */
+  is_movable: boolean;
+  /**
+   * Whether only course staff see the tab.
+   */
+  course_staff_only: boolean;
+  /**
+   * Name of the tab as learners see it; it takes precedence over the title.
+   */
+  name: string;
+  /**
+   * Identifier of the tab within the course, such as progress or wiki.
+   */
+  tab_id: string;
+  /**
+   * The tab's other stored settings, such as the url_slug of a custom page.
+   */
+  readonly settings: {
+    [key: string]: unknown;
+  };
+  /**
+   * Usage key of the custom page. Use it to edit the page's content and to order the pages.
+   */
+  id: string;
+};
+
+/**
+ * A new order for a course's custom pages.
+ */
+export type CustomPageOrderV1 = {
+  /**
+   * Usage keys of the course's custom pages, in the order learners are to see them. Custom pages left out keep their current order after the pages listed.
+   */
+  custom_pages: Array<string>;
 };
 
 /**
@@ -269,34 +974,277 @@ export type LibraryView = {
   migrated_to_collection_title?: string;
 };
 
+/**
+ * The latest link check of a course that the requester may see.
+ */
+export type LinkCheckV1 = {
+  /**
+   * State of the run. Uninitiated when the requester may see no run of this course; Scanning and Updating are not reported for link checks.
+   *
+   * * `Uninitiated` - Uninitiated
+   * * `Pending` - Pending
+   * * `In Progress` - In Progress
+   * * `Scanning` - Scanning
+   * * `Updating` - Updating
+   * * `Succeeded` - Succeeded
+   * * `Failed` - Failed
+   * * `Canceled` - Canceled
+   * * `Retrying` - Retrying
+   */
+  status: CourseOptimizerStatusEnum;
+  /**
+   * When the run was queued, or null when there is no run.
+   */
+  created_at: string | null;
+  /**
+   * A fixed message when the run failed or was canceled with an error recorded; otherwise null.
+   */
+  error: string | null;
+  /**
+   * Only with view=full: the links the run flagged, or null unless the run succeeded.
+   */
+  output?: LinkCheckReportV1 | null;
+};
+
+/**
+ * A link to the previous run of the course, and whether it now points at this run.
+ */
+export type LinkCheckPreviousRunLinkV1 = {
+  /**
+   * The link as it points at the previous run.
+   */
+  original_link: string;
+  /**
+   * Whether the link has been changed to point at this run.
+   */
+  is_updated: boolean;
+  /**
+   * The link as it points at this run, or null when it has not been changed.
+   */
+  updated_link: string | null;
+};
+
+/**
+ * The links a check flagged, where they were found.
+ *
+ * Course content is reported as sections, subsections, units and components,
+ * four levels and no more, in course order; only the parts holding flagged
+ * links appear. Course updates (with the handouts page last) and custom
+ * pages are listed whether or not they hold any.
+ */
+export type LinkCheckReportV1 = {
+  /**
+   * Sections with flagged links, in course order.
+   */
+  sections: Array<LinkCheckReportSectionV1>;
+  /**
+   * Course updates and the handouts page, with the links found in each.
+   */
+  course_updates: Array<LinkCheckReportBlockV1>;
+  /**
+   * Custom pages of the course, with the links found in each.
+   */
+  custom_pages: Array<LinkCheckReportBlockV1>;
+};
+
+/**
+ * A component, course update, handouts page or custom page with the links found in it, by kind.
+ */
+export type LinkCheckReportBlockV1 = {
+  /**
+   * Usage key of the component or page, or the id of the course update.
+   */
+  id: string;
+  /**
+   * Name of the component or page as Studio shows it.
+   */
+  display_name: string;
+  /**
+   * Path of the Studio page where the content is edited.
+   */
+  url: string;
+  /**
+   * Links that could not be reached.
+   */
+  broken_links: Array<string>;
+  /**
+   * Links to Studio content that refused access, such as locked files.
+   */
+  locked_links: Array<string>;
+  /**
+   * Links to other sites that refused access.
+   */
+  external_forbidden_links: Array<string>;
+  /**
+   * Links that point at the previous run of the course.
+   */
+  previous_run_links: Array<LinkCheckPreviousRunLinkV1>;
+};
+
+/**
+ * A section holding subsections with flagged links.
+ */
+export type LinkCheckReportSectionV1 = {
+  /**
+   * Usage key of the section.
+   */
+  id: string;
+  /**
+   * Name of the section as Studio shows it.
+   */
+  display_name: string;
+  /**
+   * Subsections of the section with flagged links.
+   */
+  subsections: Array<LinkCheckReportSubsectionV1>;
+};
+
+/**
+ * A subsection holding units with flagged links.
+ */
+export type LinkCheckReportSubsectionV1 = {
+  /**
+   * Usage key of the subsection.
+   */
+  id: string;
+  /**
+   * Name of the subsection as Studio shows it.
+   */
+  display_name: string;
+  /**
+   * Units of the subsection with flagged links.
+   */
+  units: Array<LinkCheckReportUnitV1>;
+};
+
+/**
+ * A unit holding components with flagged links.
+ */
+export type LinkCheckReportUnitV1 = {
+  /**
+   * Usage key of the unit.
+   */
+  id: string;
+  /**
+   * Name of the unit as Studio shows it.
+   */
+  display_name: string;
+  /**
+   * Components of the unit with flagged links.
+   */
+  blocks: Array<LinkCheckReportBlockV1>;
+};
+
+/**
+ * A link to change so that it points at this run instead of the previous one.
+ */
+export type LinkToUpdateV1 = {
+  /**
+   * The link as it appears in the content.
+   */
+  url: string;
+  /**
+   * Where the link was found, which decides how it is changed: 'course_content' for a component of the course outline, 'course_updates' for a course update (or the handouts page, when id names it), 'handouts' for the handouts page, and 'custom_pages' for a custom page.
+   *
+   * * `course_content` - course_content
+   * * `course_updates` - course_updates
+   * * `handouts` - handouts
+   * * `custom_pages` - custom_pages
+   */
+  type: CourseOptimizerLinkTypeEnum;
+  /**
+   * Usage key of the component or page holding the link, or the course update id.
+   */
+  id: string;
+};
+
+/**
+ * The outcome of changing one link.
+ */
+export type LinkUpdateResultV1 = {
+  /**
+   * Usage key of the component or page holding the link, or the course update id.
+   */
+  id: string;
+  /**
+   * Where the link was found.
+   */
+  type: string;
+  /**
+   * The link before the change, or null when it was not recorded.
+   */
+  original_url: string | null;
+  /**
+   * The link after the change; the original link when it could not be changed.
+   */
+  new_url: string;
+  /**
+   * Whether the link was changed.
+   */
+  success: boolean;
+  /**
+   * A fixed message when the link could not be changed; otherwise null.
+   */
+  error_message: string | null;
+};
+
 export type NullEnum = never;
 
 export type PaginatedCourseTextbookList = {
-  /**
-   * Total number of items.
-   */
+  next: string | null;
+  previous: string | null;
   count: number;
   /**
-   * Total number of pages.
+   * Number of pages the results are divided into.
    */
   num_pages: number;
   /**
-   * Number of this page, starting at 1.
+   * Number of the page returned, starting at 1.
    */
   current_page: number;
   /**
-   * Zero-based index of the first item on this page.
+   * Zero-based index of the first result on this page.
    */
   start: number;
-  /**
-   * Address of the next page, or null on the last page.
-   */
-  next: string | null;
-  /**
-   * Address of the previous page, or null on the first page.
-   */
-  previous: string | null;
   results: Array<CourseTextbook>;
+};
+
+export type PaginatedCourseVideoRepresentationList = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CourseVideoRepresentation>;
+};
+
+export type PaginatedCustomPageV1List = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CustomPageV1>;
 };
 
 export type PaginatedV4HomeCoursesResponse = {
@@ -325,6 +1273,16 @@ export type PaginatedV4HomeCoursesResponse = {
    */
   previous: string | null;
   results: CourseHomeTabSerializerV2;
+};
+
+/**
+ * New values for some of a course's advanced settings, keyed by setting name.
+ *
+ * Settings that authors do not edit are ignored, whatever their entry holds;
+ * settings the course does not have are ignored once their entry is valid.
+ */
+export type PatchedCourseAdvancedSettingsUpdateV1 = {
+  [key: string]: AdvancedSettingUpdateV1;
 };
 
 /**
@@ -402,24 +1360,108 @@ export type PatchedXblock = {
 };
 
 /**
- * Serializer for course grading model data
+ * A change to a course's grading policy.
+ *
+ * Every field is optional, and a field left out keeps its stored value.
  */
-export type PatchedauthoringGradingCourseGradingV0 = {
-  graders?: Array<AuthoringGradingGradersV0> | null;
+export type PatchedauthoringGradingCourseGradingUpdateV3 = {
   /**
-   * Mapping of letter grade to minimum score (0.0–1.0). Required by CourseGradingModel.update_from_json — must be included in every PATCH.
+   * Replaces every assignment type, in the order given.
+   */
+  graders?: Array<AuthoringGradingGraderUpdateV3>;
+  /**
+   * Lowest score, from 0 to 1, that earns each letter grade, keyed by the grade's name.
    */
   grade_cutoffs?: {
     [key: string]: number;
   };
   /**
-   * Grace period duration. Pass null to clear the grace period.
+   * Grace period after each due date. Null leaves the stored grace period unchanged; a grace period cannot be removed here.
    */
-  grace_period?: AuthoringGradingGracePeriodV0 | null;
+  grace_period?: AuthoringGradingGracePeriodUpdateV3 | null;
   /**
-   * Minimum passing score for credit eligibility (0.0–1.0).
+   * Lowest course score, from 0 to 1, that earns course credit. Null leaves it unchanged.
    */
   minimum_grade_credit?: number | null;
+};
+
+/**
+ * A course the caller may set as a prerequisite of this course.
+ */
+export type PrerequisiteCourseV2 = {
+  /**
+   * Key of the course.
+   */
+  course_key: string;
+  /**
+   * Name of the course, or null when it has none.
+   */
+  display_name: string | null;
+  /**
+   * Address of the course in the LMS, or null when no LMS address is configured or the course key is in the deprecated slash-separated form.
+   */
+  lms_link: string | null;
+  /**
+   * Course number as shown to learners.
+   */
+  number: string;
+  /**
+   * Organization as shown to learners.
+   */
+  org: string;
+  /**
+   * Studio path of the page that starts a rerun of the course, or null for a slash-separated key.
+   */
+  rerun_link: string | null;
+  /**
+   * Run of the course.
+   */
+  run: string;
+  /**
+   * Studio path of the course, or null for a slash-separated key.
+   */
+  url: string | null;
+};
+
+/**
+ * The latest update of links to the previous run that the requester may see.
+ */
+export type PreviousRunLinkUpdateV1 = {
+  /**
+   * State of the run; Scanning and Updating are the stages of a run in progress. Uninitiated when the requester may see no run of this course.
+   *
+   * * `Uninitiated` - Uninitiated
+   * * `Pending` - Pending
+   * * `In Progress` - In Progress
+   * * `Scanning` - Scanning
+   * * `Updating` - Updating
+   * * `Succeeded` - Succeeded
+   * * `Failed` - Failed
+   * * `Canceled` - Canceled
+   * * `Retrying` - Retrying
+   */
+  status: CourseOptimizerStatusEnum;
+  /**
+   * Only with view=full: the outcome of each link of a run that succeeded; empty otherwise.
+   */
+  results?: Array<LinkUpdateResultV1>;
+};
+
+/**
+ * Which links to the previous run of the course to change.
+ */
+export type PreviousRunLinkUpdateRequestV1 = {
+  /**
+   * 'all' changes every link to the previous run the course holds; 'single' changes the links in data.
+   *
+   * * `all` - all
+   * * `single` - single
+   */
+  action: ActionEnum;
+  /**
+   * The links to change, as a link check reports them. Required, and not empty, when action is 'single'. Not read when action is 'all', so it is neither validated nor used then.
+   */
+  data?: Array<LinkToUpdateV1>;
 };
 
 /**
@@ -520,6 +1562,32 @@ export type UnsucceededCourseSerializerV2 = {
   is_failed: boolean;
   is_in_progress: boolean;
   dismiss_link: string;
+};
+
+/**
+ * One video to put in the archive.
+ */
+export type VideoArchiveFile = {
+  /**
+   * Address of one of the course's encoded video files, exactly as the course's video listing reports it, that the server may fetch. Any other address is refused.
+   */
+  url: string;
+  /**
+   * File name of the video inside the archive. When it does not already end with the extension of the video's content type, that extension is appended.
+   */
+  name: string;
+};
+
+/**
+ * The videos to bundle into one archive.
+ *
+ * Expects the parsed ``course_key`` of the course in its context.
+ */
+export type VideoArchiveRequest = {
+  /**
+   * The videos to include, in archive order. An empty list gives an empty archive.
+   */
+  files: Array<VideoArchiveFile>;
 };
 
 /**
@@ -628,6 +1696,81 @@ export type VideoSettingsTranscriptPreferences = {
    * When the preferences were last changed.
    */
   modified: string;
+};
+
+/**
+ * * `video/mp4` - video/mp4
+ * * `video/quicktime` - video/quicktime
+ */
+export type VideoUploadContentTypeEnum = "video/mp4" | "video/quicktime";
+
+/**
+ * One requested upload slot: the file the caller intends to PUT.
+ */
+export type VideoUploadFile = {
+  /**
+   * Name of the video file being uploaded. ASCII characters only.
+   */
+  file_name: string;
+  /**
+   * MIME type of the video file. Only these types can be stored.
+   *
+   * * `video/mp4` - video/mp4
+   * * `video/quicktime` - video/quicktime
+   */
+  content_type: VideoUploadContentTypeEnum;
+};
+
+/**
+ * One created upload slot.
+ */
+export type VideoUploadLink = {
+  /**
+   * Name of the video file, echoed from the request.
+   */
+  file_name: string;
+  /**
+   * Short-lived pre-signed URL to PUT the video file to. Expires after 24 hours.
+   */
+  upload_url: string;
+  /**
+   * Identifier assigned to the video. Use it to address the video afterwards.
+   */
+  edx_video_id: string;
+};
+
+/**
+ * Request body for creating upload slots.
+ */
+export type VideoUploadRequest = {
+  /**
+   * Files to create upload slots for. One slot is returned per entry, in order.
+   */
+  files: Array<VideoUploadFile>;
+};
+
+/**
+ * Response body for creating upload slots.
+ */
+export type VideoUploadResponse = {
+  /**
+   * Created upload slots, one per requested file, in request order.
+   */
+  files: Array<VideoUploadLink>;
+};
+
+/**
+ * One video component of the course that plays the video.
+ */
+export type VideoUsageLocation = {
+  /**
+   * Where the component sits, as '<subsection> - <unit> / <component>' display names. A subsection or unit with no display name set appears as 'None', and a component with none as 'Video'. The subsection part is empty for a unit that is in no subsection.
+   */
+  display_location: string;
+  /**
+   * Studio address of the unit holding the component, anchored at the component: '/container/<unit usage key>#<component usage key>'.
+   */
+  url: string;
 };
 
 /**
@@ -793,45 +1936,296 @@ export type YoutubeTranscriptVideo = {
 };
 
 /**
- * Serializer for course grading model data
+ * The grading policy of a course.
  */
-export type AuthoringGradingCourseGradingV0 = {
-  graders: Array<AuthoringGradingGradersV0> | null;
+export type AuthoringGradingCourseGradingV3 = {
   /**
-   * Mapping of letter grade to minimum score (0.0–1.0). Required by CourseGradingModel.update_from_json — must be included in every PATCH.
+   * The assignment types, in stored order.
    */
-  grade_cutoffs?: {
-    [key: string]: number;
-  };
+  graders: Array<AuthoringGradingGraderV3>;
   /**
-   * Grace period duration. Pass null to clear the grace period.
+   * Lowest score, from 0 to 1, that earns each letter grade, keyed by the grade's name. The cutoffs, or a single cutoff, are null when the policy was stored that way.
    */
-  grace_period?: AuthoringGradingGracePeriodV0 | null;
+  grade_cutoffs: {
+    [key: string]: number | null;
+  } | null;
   /**
-   * Minimum passing score for credit eligibility (0.0–1.0).
+   * Grace period after each due date, or null when the course has none.
    */
-  minimum_grade_credit?: number | null;
+  grace_period: AuthoringGradingGracePeriodV3 | null;
+  /**
+   * Lowest course score, from 0 to 1, that earns course credit, or null when none is set.
+   */
+  minimum_grade_credit: number | null;
 };
 
 /**
- * Serializer for grace period (hours / minutes / seconds).
+ * The grading policy of a course as a read returns it.
+ *
+ * With ``view=full`` the read adds the context the Studio grading page shows
+ * beside the policy. Those fields are optional: a value that lacks them is
+ * serialized without them, so one serializer covers both representations.
  */
-export type AuthoringGradingGracePeriodV0 = {
+export type AuthoringGradingCourseGradingReadV3 = {
+  /**
+   * The assignment types, in stored order.
+   */
+  graders: Array<AuthoringGradingGraderV3>;
+  /**
+   * Lowest score, from 0 to 1, that earns each letter grade, keyed by the grade's name. The cutoffs, or a single cutoff, are null when the policy was stored that way.
+   */
+  grade_cutoffs: {
+    [key: string]: number | null;
+  } | null;
+  /**
+   * Grace period after each due date, or null when the course has none.
+   */
+  grace_period: AuthoringGradingGracePeriodV3 | null;
+  /**
+   * Lowest course score, from 0 to 1, that earns course credit, or null when none is set.
+   */
+  minimum_grade_credit: number | null;
+  /**
+   * For each assignment type in use, its graded subsections as '<section> - <subsection>'. Present only with view=full.
+   */
+  course_assignment_lists?: {
+    [key: string]: Array<string>;
+  };
+  /**
+   * Letter grade names offered for new grade cutoffs. Present only with view=full.
+   */
+  default_grade_designations?: Array<string>;
+  /**
+   * Whether the course offers course credit. Present only with view=full.
+   */
+  is_credit_course?: boolean;
+  /**
+   * Whether the minimum grade for credit applies: true for a credit course when credit eligibility is enabled on the platform. Present only with view=full.
+   */
+  show_credit_eligibility?: boolean;
+  /**
+   * Path of the course's proctored exam settings page in the authoring app, or an empty string when that page is not available. Present only with view=full.
+   */
+  mfe_proctored_exam_settings_url?: string;
+};
+
+/**
+ * How long after a due date a submission is still accepted.
+ */
+export type AuthoringGradingGracePeriodV3 = {
+  /**
+   * Whole hours, with whole days counted as 24 hours.
+   */
+  hours: number;
+  /**
+   * Minutes beyond the whole hours.
+   */
+  minutes: number;
+  /**
+   * Seconds beyond the whole minutes.
+   */
+  seconds: number;
+};
+
+/**
+ * A grace period in an update. A unit left out counts as 0.
+ */
+export type AuthoringGradingGracePeriodUpdateV3 = {
+  /**
+   * Whole hours.
+   */
   hours?: number;
+  /**
+   * Minutes beyond the whole hours.
+   */
   minutes?: number;
+  /**
+   * Seconds beyond the whole minutes.
+   */
   seconds?: number;
 };
 
 /**
- * Serializer for graders
+ * One assignment type of a course's grading policy.
  */
-export type AuthoringGradingGradersV0 = {
-  type: string;
+export type AuthoringGradingGraderV3 = {
+  /**
+   * Name of the assignment type, for example Homework, or null when the policy stores none.
+   */
+  type: string | null;
+  /**
+   * Number of assignments of this type the course expects.
+   */
   min_count: number;
+  /**
+   * Number of lowest-scoring assignments of this type left out of the grade.
+   */
   drop_count: number;
-  short_label?: string | null;
+  /**
+   * Abbreviation shown with the assignment type, for example HW.
+   */
+  short_label: string | null;
+  /**
+   * Share of the course grade, in percent. The stored fraction is multiplied by 100 and truncated to a whole number.
+   */
   weight: number;
+  /**
+   * Position of the assignment type in the policy, starting at 0.
+   */
   id: number;
+};
+
+/**
+ * One assignment type in a grading policy update.
+ */
+export type AuthoringGradingGraderUpdateV3 = {
+  /**
+   * Name of the assignment type, for example Homework.
+   */
+  type: string;
+  /**
+   * Number of assignments of this type the course expects. Defaults to 0.
+   */
+  min_count?: number;
+  /**
+   * Number of lowest-scoring assignments of this type left out of the grade. Defaults to 0.
+   */
+  drop_count?: number;
+  /**
+   * Abbreviation shown with the assignment type, for example HW.
+   */
+  short_label?: string | null;
+  /**
+   * Share of the course grade, in percent. Defaults to 0.
+   */
+  weight?: number;
+  /**
+   * Ignored: a grader's position in the list is its id. Accepted so that graders read from this endpoint can be sent back unchanged.
+   */
+  id?: number;
+};
+
+/**
+ * * `manual` - manual
+ * * `random` - random
+ */
+export type AssignmentTypeEnum = "manual" | "random";
+
+/**
+ * Representation of a single cohort within a course.
+ *
+ * ``CourseUserGroup`` carries the name and membership, while the assignment
+ * type and content-group association live on related models, so the fields
+ * are declared explicitly rather than derived from one model.
+ */
+export type Cohort = {
+  /**
+   * Identifier of the cohort.
+   */
+  readonly id: number;
+  /**
+   * Display name of the cohort.
+   */
+  name: string;
+  /**
+   * How learners are placed into this cohort.
+   *
+   * * `manual` - manual
+   * * `random` - random
+   */
+  assignment_type: AssignmentTypeEnum;
+  /**
+   * Number of actively enrolled learners in this cohort.
+   */
+  readonly user_count: number;
+  /**
+   * Identifier of the content group configuration this cohort is associated with.
+   */
+  user_partition_id?: number | null;
+  /**
+   * Identifier of the content group within the configuration. Send null to unlink. Requires user_partition_id when not null.
+   */
+  group_id?: number | null;
+};
+
+/**
+ * Representation of a learner who belongs to a cohort.
+ */
+export type CohortMember = {
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+  /**
+   * The learner's full name.
+   */
+  readonly name: string;
+};
+
+/**
+ * Request payload for adding learners to a cohort.
+ */
+export type CohortMembershipRequest = {
+  /**
+   * Usernames or email addresses to place in this cohort.
+   */
+  users: Array<string>;
+};
+
+/**
+ * Outcome of an add-learners request, partitioned by what happened to each entry.
+ */
+export type CohortMembershipResult = {
+  /**
+   * Learners placed in this cohort who were in no cohort before: username and email.
+   */
+  added: Array<{
+    [key: string]: unknown;
+  }>;
+  /**
+   * Learners moved here from another cohort: username, email and previous_cohort.
+   */
+  changed: Array<{
+    [key: string]: unknown;
+  }>;
+  /**
+   * Entries already in this cohort.
+   */
+  present: Array<string>;
+  /**
+   * Entries matching no user.
+   */
+  unknown: Array<string>;
+  /**
+   * Email addresses with no account yet, assigned to this cohort when they register.
+   */
+  preassigned: Array<string>;
+  /**
+   * Entries that are not valid email addresses.
+   */
+  invalid: Array<string>;
+  /**
+   * Entries a site plugin refused to place in or move to this cohort. They stay where they were; the other entries are still processed.
+   */
+  not_allowed: Array<string>;
+};
+
+/**
+ * Course-level cohort configuration.
+ */
+export type CohortSettings = {
+  /**
+   * Identifier of the stored settings, or null when the course has none stored yet.
+   */
+  readonly id: number | null;
+  /**
+   * Whether cohorts are enabled for this course.
+   */
+  is_cohorted: boolean;
 };
 
 /**
@@ -877,10 +2271,60 @@ export type CourseEnrollmentsApiList = {
   course_id: string;
 };
 
-export type PaginatedCourseEnrollmentList = {
+export type PaginatedCohortList = {
+  next: string | null;
+  previous: string | null;
   count: number;
-  next?: string | null;
-  previous?: string | null;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<Cohort>;
+};
+
+export type PaginatedCohortMemberList = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CohortMember>;
+};
+
+export type PaginatedCourseEnrollmentList = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
   results: Array<CourseEnrollment>;
 };
 
@@ -888,6 +2332,42 @@ export type PaginatedCourseEnrollmentsApiListList = {
   next?: string | null;
   previous?: string | null;
   results: Array<CourseEnrollmentsApiList>;
+};
+
+/**
+ * Update payload for a cohort, where every field is optional.
+ *
+ * ``group_id`` is nullable and meaningful when explicitly set to null, which
+ * unlinks the content group association.
+ */
+export type PatchedCohortUpdate = {
+  /**
+   * Identifier of the cohort.
+   */
+  readonly id?: number;
+  /**
+   * New display name of the cohort.
+   */
+  name?: string;
+  /**
+   * How learners are placed into this cohort.
+   *
+   * * `manual` - manual
+   * * `random` - random
+   */
+  assignment_type?: AssignmentTypeEnum;
+  /**
+   * Number of actively enrolled learners in this cohort.
+   */
+  readonly user_count?: number;
+  /**
+   * Identifier of the content group configuration this cohort is associated with.
+   */
+  user_partition_id?: number | null;
+  /**
+   * Identifier of the content group within the configuration. Send null to unlink. Requires user_partition_id when not null.
+   */
+  group_id?: number | null;
 };
 
 /**
@@ -920,6 +2400,52 @@ export type EnrollmentCourse = {
   invite_only: boolean;
   readonly course_modes: string;
   readonly pacing_type: string;
+};
+
+/**
+ * The certificate configuration of one course and the context Studio needs to edit it.
+ */
+export type CertificateSettingsWritable = {
+  /**
+   * Studio address that activates or deactivates the course's certificates.
+   */
+  certificate_activation_handler_url: string;
+  /**
+   * Address of the course's certificate preview in the learning site. Null when the course has no mode that awards a certificate.
+   */
+  certificate_web_view_url: string | null;
+  /**
+   * Certificates configured for the course, in stored order.
+   */
+  certificates: Array<ConfiguredCertificate> | null;
+  /**
+   * Slugs of the course's enrollment modes that can award a certificate. The audit mode is excluded.
+   */
+  course_modes: Array<string>;
+  /**
+   * Whether the course has at least one enrollment mode that can award a certificate.
+   */
+  has_certificate_modes: boolean;
+  /**
+   * Whether the course's certificates are active.
+   */
+  is_active: boolean;
+  /**
+   * Whether the requester is a global staff member.
+   */
+  is_global_staff: boolean;
+  /**
+   * Number of the course.
+   */
+  course_number: string;
+  /**
+   * Display name of the course.
+   */
+  course_title: string;
+  /**
+   * Course number shown in place of the course's own number. Null when none is set.
+   */
+  course_number_override: string | null;
 };
 
 /**
@@ -985,6 +2511,48 @@ export type CourseHomeTabSerializerV2Writable = {
 };
 
 /**
+ * One custom page of a course: a tab whose content course authors write.
+ */
+export type CustomPageV1Writable = {
+  /**
+   * Kind of tab, such as progress, wiki or static_tab for a custom page.
+   */
+  type: string;
+  /**
+   * Default name of this kind of tab, or null for kinds without one, such as custom pages.
+   */
+  title: string | null;
+  /**
+   * Whether course authors may hide the tab from learners.
+   */
+  is_hideable: boolean;
+  /**
+   * Whether the tab is hidden from learners.
+   */
+  is_hidden: boolean;
+  /**
+   * Whether course authors may move the tab among the course's tabs.
+   */
+  is_movable: boolean;
+  /**
+   * Whether only course staff see the tab.
+   */
+  course_staff_only: boolean;
+  /**
+   * Name of the tab as learners see it; it takes precedence over the title.
+   */
+  name: string;
+  /**
+   * Identifier of the tab within the course, such as progress or wiki.
+   */
+  tab_id: string;
+  /**
+   * Usage key of the custom page. Use it to edit the page's content and to order the pages.
+   */
+  id: string;
+};
+
+/**
  * Serializer for instructor info
  */
 export type InstructorInfoWritable = {
@@ -999,6 +2567,25 @@ export type InstructorInfoWritable = {
  */
 export type InstructorsWritable = {
   instructors?: Array<InstructorInfoWritable> | null;
+};
+
+export type PaginatedCustomPageV1ListWritable = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CustomPageV1Writable>;
 };
 
 export type PaginatedV4HomeCoursesResponseWritable = {
@@ -1027,6 +2614,59 @@ export type PaginatedV4HomeCoursesResponseWritable = {
    */
   previous: string | null;
   results: CourseHomeTabSerializerV2Writable;
+};
+
+/**
+ * Representation of a single cohort within a course.
+ *
+ * ``CourseUserGroup`` carries the name and membership, while the assignment
+ * type and content-group association live on related models, so the fields
+ * are declared explicitly rather than derived from one model.
+ */
+export type CohortWritable = {
+  /**
+   * Display name of the cohort.
+   */
+  name: string;
+  /**
+   * How learners are placed into this cohort.
+   *
+   * * `manual` - manual
+   * * `random` - random
+   */
+  assignment_type: AssignmentTypeEnum;
+  /**
+   * Identifier of the content group configuration this cohort is associated with.
+   */
+  user_partition_id?: number | null;
+  /**
+   * Identifier of the content group within the configuration. Send null to unlink. Requires user_partition_id when not null.
+   */
+  group_id?: number | null;
+};
+
+/**
+ * Representation of a learner who belongs to a cohort.
+ */
+export type CohortMemberWritable = {
+  /**
+   * Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.
+   */
+  username: string;
+  /**
+   * Email address
+   */
+  email?: string | string;
+};
+
+/**
+ * Course-level cohort configuration.
+ */
+export type CohortSettingsWritable = {
+  /**
+   * Whether cohorts are enabled for this course.
+   */
+  is_cohorted: boolean;
 };
 
 /**
@@ -1067,10 +2707,60 @@ export type CourseEnrollmentsApiListWritable = {
   course_id: string;
 };
 
-export type PaginatedCourseEnrollmentListWritable = {
+export type PaginatedCohortListWritable = {
+  next: string | null;
+  previous: string | null;
   count: number;
-  next?: string | null;
-  previous?: string | null;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CohortWritable>;
+};
+
+export type PaginatedCohortMemberListWritable = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
+  results: Array<CohortMemberWritable>;
+};
+
+export type PaginatedCourseEnrollmentListWritable = {
+  next: string | null;
+  previous: string | null;
+  count: number;
+  /**
+   * Number of pages the results are divided into.
+   */
+  num_pages: number;
+  /**
+   * Number of the page returned, starting at 1.
+   */
+  current_page: number;
+  /**
+   * Zero-based index of the first result on this page.
+   */
+  start: number;
   results: Array<CourseEnrollmentWritable>;
 };
 
@@ -1078,6 +2768,34 @@ export type PaginatedCourseEnrollmentsApiListListWritable = {
   next?: string | null;
   previous?: string | null;
   results: Array<CourseEnrollmentsApiListWritable>;
+};
+
+/**
+ * Update payload for a cohort, where every field is optional.
+ *
+ * ``group_id`` is nullable and meaningful when explicitly set to null, which
+ * unlinks the content group association.
+ */
+export type PatchedCohortUpdateWritable = {
+  /**
+   * New display name of the cohort.
+   */
+  name?: string;
+  /**
+   * How learners are placed into this cohort.
+   *
+   * * `manual` - manual
+   * * `random` - random
+   */
+  assignment_type?: AssignmentTypeEnum;
+  /**
+   * Identifier of the content group configuration this cohort is associated with.
+   */
+  user_partition_id?: number | null;
+  /**
+   * Identifier of the content group within the configuration. Send null to unlink. Requires user_partition_id when not null.
+   */
+  group_id?: number | null;
 };
 
 /**
@@ -1109,7 +2827,540 @@ export type EnrollmentCourseWritable = {
   invite_only: boolean;
 };
 
-export type V1CoursesYoutubeTranscriptChecksListData = {
+export type V1CoursesAdvancedSettingsRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Comma-separated names of the settings to return, out of those the view returns. Names the view does not return are ignored.
+     */
+    fields?: string;
+    /**
+     * Which settings to return. 'minimal' returns the settings course authors edit in Studio; 'full' returns every setting of the course, including those Studio manages on other pages and those of features that are turned off.
+     */
+    view?: "full" | "minimal";
+  };
+  url: "/api/authoring/v1/courses/{course_key}/advanced_settings/";
+};
+
+export type V1CoursesAdvancedSettingsRetrieveErrors = {
+  /**
+   * A query parameter has an invalid value.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course's advanced settings.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesAdvancedSettingsRetrieveError =
+  V1CoursesAdvancedSettingsRetrieveErrors[keyof V1CoursesAdvancedSettingsRetrieveErrors];
+
+export type V1CoursesAdvancedSettingsRetrieveResponses = {
+  /**
+   * The course's advanced settings.
+   */
+  200: CourseAdvancedSettingsV1;
+};
+
+export type V1CoursesAdvancedSettingsRetrieveResponse =
+  V1CoursesAdvancedSettingsRetrieveResponses[keyof V1CoursesAdvancedSettingsRetrieveResponses];
+
+export type V1CoursesAdvancedSettingsPartialUpdateData = {
+  body?: PatchedCourseAdvancedSettingsUpdateV1;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/advanced_settings/";
+};
+
+export type V1CoursesAdvancedSettingsPartialUpdateErrors = {
+  /**
+   * The body is not an object of settings, or a value was refused.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not change this course's advanced settings.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesAdvancedSettingsPartialUpdateError =
+  V1CoursesAdvancedSettingsPartialUpdateErrors[keyof V1CoursesAdvancedSettingsPartialUpdateErrors];
+
+export type V1CoursesAdvancedSettingsPartialUpdateResponses = {
+  /**
+   * The settings course authors edit in Studio, after the change.
+   */
+  200: CourseAdvancedSettingsV1;
+};
+
+export type V1CoursesAdvancedSettingsPartialUpdateResponse =
+  V1CoursesAdvancedSettingsPartialUpdateResponses[keyof V1CoursesAdvancedSettingsPartialUpdateResponses];
+
+export type V1CoursesCustomPageOrderUpdateData = {
+  body: CustomPageOrderV1;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/custom_page_order/";
+};
+
+export type V1CoursesCustomPageOrderUpdateErrors = {
+  /**
+   * The body is invalid, names a page twice or one that is not a custom page of this course, or the course's tabs cannot be saved in the new order.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not change this course's pages and resources.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesCustomPageOrderUpdateError =
+  V1CoursesCustomPageOrderUpdateErrors[keyof V1CoursesCustomPageOrderUpdateErrors];
+
+export type V1CoursesCustomPageOrderUpdateResponses = {
+  /**
+   * The custom pages are in the new order.
+   */
+  204: void;
+};
+
+export type V1CoursesCustomPageOrderUpdateResponse =
+  V1CoursesCustomPageOrderUpdateResponses[keyof V1CoursesCustomPageOrderUpdateResponses];
+
+export type V1CoursesLinkCheckRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Which representation to return. 'minimal' returns the state of the run; 'full' adds the links the run flagged, which can be many.
+     */
+    view?: "full" | "minimal";
+  };
+  url: "/api/authoring/v1/courses/{course_key}/link_check/";
+};
+
+export type V1CoursesLinkCheckRetrieveErrors = {
+  /**
+   * A query parameter has an invalid value.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not read this course's link checks.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesLinkCheckRetrieveError =
+  V1CoursesLinkCheckRetrieveErrors[keyof V1CoursesLinkCheckRetrieveErrors];
+
+export type V1CoursesLinkCheckRetrieveResponses = {
+  /**
+   * The latest link check.
+   */
+  200: LinkCheckV1;
+};
+
+export type V1CoursesLinkCheckRetrieveResponse =
+  V1CoursesLinkCheckRetrieveResponses[keyof V1CoursesLinkCheckRetrieveResponses];
+
+export type V1CoursesLinkCheckCreateData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/link_check/";
+};
+
+export type V1CoursesLinkCheckCreateErrors = {
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not check this course's links.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesLinkCheckCreateError =
+  V1CoursesLinkCheckCreateErrors[keyof V1CoursesLinkCheckCreateErrors];
+
+export type V1CoursesLinkCheckCreateResponses = {
+  /**
+   * The run was queued.
+   */
+  202: CourseOptimizerQueuedRunV1;
+};
+
+export type V1CoursesLinkCheckCreateResponse =
+  V1CoursesLinkCheckCreateResponses[keyof V1CoursesLinkCheckCreateResponses];
+
+export type V1CoursesPreviousRunLinkUpdateRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Which representation to return. 'minimal' returns the state of the run; 'full' adds the outcome of each link the run changed.
+     */
+    view?: "full" | "minimal";
+  };
+  url: "/api/authoring/v1/courses/{course_key}/previous_run_link_update/";
+};
+
+export type V1CoursesPreviousRunLinkUpdateRetrieveErrors = {
+  /**
+   * A query parameter has an invalid value.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not read this course's link updates.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist, or updating links to its previous run is not enabled.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesPreviousRunLinkUpdateRetrieveError =
+  V1CoursesPreviousRunLinkUpdateRetrieveErrors[keyof V1CoursesPreviousRunLinkUpdateRetrieveErrors];
+
+export type V1CoursesPreviousRunLinkUpdateRetrieveResponses = {
+  /**
+   * The latest update.
+   */
+  200: PreviousRunLinkUpdateV1;
+};
+
+export type V1CoursesPreviousRunLinkUpdateRetrieveResponse =
+  V1CoursesPreviousRunLinkUpdateRetrieveResponses[keyof V1CoursesPreviousRunLinkUpdateRetrieveResponses];
+
+export type V1CoursesPreviousRunLinkUpdateCreateData = {
+  body: PreviousRunLinkUpdateRequestV1;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/previous_run_link_update/";
+};
+
+export type V1CoursesPreviousRunLinkUpdateCreateErrors = {
+  /**
+   * The body names no valid action, or names 'single' without links.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not change this course's content.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist, or updating links to its previous run is not enabled.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesPreviousRunLinkUpdateCreateError =
+  V1CoursesPreviousRunLinkUpdateCreateErrors[keyof V1CoursesPreviousRunLinkUpdateCreateErrors];
+
+export type V1CoursesPreviousRunLinkUpdateCreateResponses = {
+  /**
+   * The run was queued.
+   */
+  202: CourseOptimizerQueuedRunV1;
+};
+
+export type V1CoursesPreviousRunLinkUpdateCreateResponse =
+  V1CoursesPreviousRunLinkUpdateCreateResponses[keyof V1CoursesPreviousRunLinkUpdateCreateResponses];
+
+export type V1CoursesVideosListData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course the videos belong to, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Field to sort the videos by. Prefix the field name with '-' to sort descending. Defaults to -created.
+     */
+    ordering?:
+      | "-client_video_id"
+      | "-created"
+      | "-duration"
+      | "-edx_video_id"
+      | "client_video_id"
+      | "created"
+      | "duration"
+      | "edx_video_id";
+    /**
+     * Number of the page to return. Defaults to the first page.
+     */
+    page?: number;
+    /**
+     * Number of videos per page. Defaults to 10; a larger value is reduced to the maximum of 100.
+     */
+    page_size?: number;
+    /**
+     * Response preset. 'minimal' reduces each video to edx_video_id, client_video_id, status, created, duration, omitting every other field. Omit the parameter to receive the full representation.
+     */
+    view?: "minimal";
+  };
+  url: "/api/authoring/v1/courses/{course_key}/videos/";
+};
+
+export type V1CoursesVideosListErrors = {
+  /**
+   * The request body or a query parameter is invalid.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester does not have authoring access to the course.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist or does not accept video uploads, or the requested page is past the end of the list.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesVideosListError =
+  V1CoursesVideosListErrors[keyof V1CoursesVideosListErrors];
+
+export type V1CoursesVideosListResponses = {
+  /**
+   * A page of videos, in the representation the view parameter selected.
+   */
+  200: PaginatedCourseVideoRepresentationList;
+};
+
+export type V1CoursesVideosListResponse =
+  V1CoursesVideosListResponses[keyof V1CoursesVideosListResponses];
+
+export type V1CoursesVideosCreateData = {
+  body: VideoUploadRequest;
+  path: {
+    /**
+     * Key of the course the videos belong to, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/videos/";
+};
+
+export type V1CoursesVideosCreateErrors = {
+  /**
+   * The request body or a query parameter is invalid.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester does not have authoring access to the course.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist or does not accept video uploads.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesVideosCreateError =
+  V1CoursesVideosCreateErrors[keyof V1CoursesVideosCreateErrors];
+
+export type V1CoursesVideosCreateResponses = {
+  /**
+   * Upload slots created, one per requested file, in request order.
+   */
+  201: VideoUploadResponse;
+};
+
+export type V1CoursesVideosCreateResponse =
+  V1CoursesVideosCreateResponses[keyof V1CoursesVideosCreateResponses];
+
+export type V1CoursesVideosDestroyData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course the videos belong to, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+    /**
+     * Identifier of the video, as returned when its upload slot was created.
+     */
+    edx_video_id: string;
+  };
+  query?: never;
+  url: "/api/authoring/v1/courses/{course_key}/videos/{edx_video_id}/";
+};
+
+export type V1CoursesVideosDestroyErrors = {
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester does not have authoring access to the course.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist or does not accept video uploads, or the video is not attached to it.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesVideosDestroyError =
+  V1CoursesVideosDestroyErrors[keyof V1CoursesVideosDestroyErrors];
+
+export type V1CoursesVideosDestroyResponses = {
+  /**
+   * The video is no longer attached to the course.
+   */
+  204: void;
+};
+
+export type V1CoursesVideosDestroyResponse =
+  V1CoursesVideosDestroyResponses[keyof V1CoursesVideosDestroyResponses];
+
+export type V1CoursesVideosRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course the videos belong to, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+    /**
+     * Identifier of the video, as returned when its upload slot was created.
+     */
+    edx_video_id: string;
+  };
+  query?: {
+    /**
+     * Response preset. 'minimal' reduces each video to edx_video_id, client_video_id, status, created, duration, omitting every other field. Omit the parameter to receive the full representation.
+     */
+    view?: "minimal";
+  };
+  url: "/api/authoring/v1/courses/{course_key}/videos/{edx_video_id}/";
+};
+
+export type V1CoursesVideosRetrieveErrors = {
+  /**
+   * The request body or a query parameter is invalid.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester does not have authoring access to the course.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist or does not accept video uploads, or the video is not attached to it.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CoursesVideosRetrieveError =
+  V1CoursesVideosRetrieveErrors[keyof V1CoursesVideosRetrieveErrors];
+
+export type V1CoursesVideosRetrieveResponses = {
+  /**
+   * The video, in the representation the view parameter selected.
+   */
+  200: CourseVideoRepresentation;
+};
+
+export type V1CoursesVideosRetrieveResponse =
+  V1CoursesVideosRetrieveResponses[keyof V1CoursesVideosRetrieveResponses];
+
+export type V1CoursesYoutubeTranscriptChecksRetrieveData = {
   body?: never;
   path: {
     course_key: string;
@@ -1123,7 +3374,7 @@ export type V1CoursesYoutubeTranscriptChecksListData = {
   url: "/api/authoring/v1/courses/{course_key}/youtube_transcript_checks/";
 };
 
-export type V1CoursesYoutubeTranscriptChecksListErrors = {
+export type V1CoursesYoutubeTranscriptChecksRetrieveErrors = {
   /**
    * The request body is invalid.
    */
@@ -1142,18 +3393,18 @@ export type V1CoursesYoutubeTranscriptChecksListErrors = {
   404: ErrorResponse;
 };
 
-export type V1CoursesYoutubeTranscriptChecksListError =
-  V1CoursesYoutubeTranscriptChecksListErrors[keyof V1CoursesYoutubeTranscriptChecksListErrors];
+export type V1CoursesYoutubeTranscriptChecksRetrieveError =
+  V1CoursesYoutubeTranscriptChecksRetrieveErrors[keyof V1CoursesYoutubeTranscriptChecksRetrieveErrors];
 
-export type V1CoursesYoutubeTranscriptChecksListResponses = {
+export type V1CoursesYoutubeTranscriptChecksRetrieveResponses = {
   /**
    * The transcript availability of the requested video.
    */
-  200: Array<YoutubeTranscriptCheckResult>;
+  200: YoutubeTranscriptCheckResult;
 };
 
-export type V1CoursesYoutubeTranscriptChecksListResponse =
-  V1CoursesYoutubeTranscriptChecksListResponses[keyof V1CoursesYoutubeTranscriptChecksListResponses];
+export type V1CoursesYoutubeTranscriptChecksRetrieveResponse =
+  V1CoursesYoutubeTranscriptChecksRetrieveResponses[keyof V1CoursesYoutubeTranscriptChecksRetrieveResponses];
 
 export type V1CoursesYoutubeTranscriptImportsCreateData = {
   body: YoutubeTranscriptImportRequest;
@@ -1195,6 +3446,58 @@ export type V1CoursesYoutubeTranscriptImportsCreateResponses = {
 
 export type V1CoursesYoutubeTranscriptImportsCreateResponse =
   V1CoursesYoutubeTranscriptImportsCreateResponses[keyof V1CoursesYoutubeTranscriptImportsCreateResponses];
+
+export type V1CustomPagesListData = {
+  body?: never;
+  path?: never;
+  query: {
+    /**
+     * Key of the course whose custom pages to list, such as course-v1:edX+DemoX+2026. Percent-encode it, as any query value: a + sent as is reads as a space, so send course-v1%3AedX%2BDemoX%2B2026.
+     */
+    course_key: string;
+    /**
+     * A page number within the paginated result set.
+     */
+    page?: number;
+    /**
+     * Number of results to return per page.
+     */
+    page_size?: number;
+  };
+  url: "/api/authoring/v1/custom_pages/";
+};
+
+export type V1CustomPagesListErrors = {
+  /**
+   * course_key is missing or is not the key of a course.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course's pages and resources.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist, or the requested page is out of range.
+   */
+  404: ErrorResponse;
+};
+
+export type V1CustomPagesListError =
+  V1CustomPagesListErrors[keyof V1CustomPagesListErrors];
+
+export type V1CustomPagesListResponses = {
+  /**
+   * A page of the course's custom pages.
+   */
+  200: PaginatedCustomPageV1List;
+};
+
+export type V1CustomPagesListResponse =
+  V1CustomPagesListResponses[keyof V1CustomPagesListResponses];
 
 export type V1XblocksCreateData = {
   body?: Xblock;
@@ -1420,6 +3723,193 @@ export type V1XblocksUpdateResponses = {
 export type V1XblocksUpdateResponse =
   V1XblocksUpdateResponses[keyof V1XblocksUpdateResponses];
 
+export type V2CoursesCertificateSettingsRetrieveData = {
+  body?: never;
+  path: {
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v2/courses/{course_key}/certificate_settings/";
+};
+
+export type V2CoursesCertificateSettingsRetrieveErrors = {
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course's certificate settings.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V2CoursesCertificateSettingsRetrieveError =
+  V2CoursesCertificateSettingsRetrieveErrors[keyof V2CoursesCertificateSettingsRetrieveErrors];
+
+export type V2CoursesCertificateSettingsRetrieveResponses = {
+  /**
+   * The course's certificate settings.
+   */
+  200: CertificateSettings;
+};
+
+export type V2CoursesCertificateSettingsRetrieveResponse =
+  V2CoursesCertificateSettingsRetrieveResponses[keyof V2CoursesCertificateSettingsRetrieveResponses];
+
+export type V2CoursesOutlineRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Levels of blocks below the root to include, from 1 to 3. Defaults to 2: sections and subsections. Minimal view only.
+     */
+    depth?: number;
+    /**
+     * Usage key of a block to report in initial_state with the blocks to expand. Full view only.
+     */
+    show?: string;
+    /**
+     * Usage key of a container in this course's outline, such as a section, subsection or unit, to return in place of the whole course. Minimal view only.
+     */
+    usage_key?: string;
+    /**
+     * minimal (the default) returns the outline tree to the requested depth. full returns the whole outline with everything the Studio outline page shows beside it.
+     */
+    view?: "full" | "minimal";
+  };
+  url: "/api/authoring/v2/courses/{course_key}/outline/";
+};
+
+export type V2CoursesOutlineRetrieveErrors = {
+  /**
+   * A query parameter has an invalid value, does not apply to the requested view, or usage_key is not a container in this course's outline.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course in Studio.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V2CoursesOutlineRetrieveError =
+  V2CoursesOutlineRetrieveErrors[keyof V2CoursesOutlineRetrieveErrors];
+
+export type V2CoursesOutlineRetrieveResponses = {
+  /**
+   * The outline tree, or with view=full the outline page's data.
+   */
+  200: CourseOutlineRead;
+};
+
+export type V2CoursesOutlineRetrieveResponse =
+  V2CoursesOutlineRetrieveResponses[keyof V2CoursesOutlineRetrieveResponses];
+
+export type V2CoursesRerunDefaultsRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v2/courses/{course_key}/rerun_defaults/";
+};
+
+export type V2CoursesRerunDefaultsRetrieveErrors = {
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester is not global staff.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V2CoursesRerunDefaultsRetrieveError =
+  V2CoursesRerunDefaultsRetrieveErrors[keyof V2CoursesRerunDefaultsRetrieveErrors];
+
+export type V2CoursesRerunDefaultsRetrieveResponses = {
+  /**
+   * The values a rerun of the course starts from.
+   */
+  200: CourseRerunDefaultsV2;
+};
+
+export type V2CoursesRerunDefaultsRetrieveResponse =
+  V2CoursesRerunDefaultsRetrieveResponses[keyof V2CoursesRerunDefaultsRetrieveResponses];
+
+export type V2CoursesSettingsRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, such as course-v1:edX+DemoX+2026.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * How much to return. 'minimal' returns the course's settings and the site's switches; 'full' also returns the language list, the courses that may be prerequisites and the course's credit requirements.
+     */
+    view?: "full" | "minimal";
+  };
+  url: "/api/authoring/v2/courses/{course_key}/settings/";
+};
+
+export type V2CoursesSettingsRetrieveErrors = {
+  /**
+   * A query parameter has an invalid value.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course in Studio.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V2CoursesSettingsRetrieveError =
+  V2CoursesSettingsRetrieveErrors[keyof V2CoursesSettingsRetrieveErrors];
+
+export type V2CoursesSettingsRetrieveResponses = {
+  /**
+   * The course's Studio settings.
+   */
+  200: CourseSettingsV2;
+};
+
+export type V2CoursesSettingsRetrieveResponse =
+  V2CoursesSettingsRetrieveResponses[keyof V2CoursesSettingsRetrieveResponses];
+
 export type V2CoursesTextbooksListData = {
   body?: never;
   path: {
@@ -1481,7 +3971,7 @@ export type V2CoursesVideoSettingsRetrieveErrors = {
    */
   401: ErrorResponse;
   /**
-   * The requester does not have Studio read access to this course.
+   * The requester may not view this course's files.
    */
   403: ErrorResponse;
   /**
@@ -1502,6 +3992,135 @@ export type V2CoursesVideoSettingsRetrieveResponses = {
 
 export type V2CoursesVideoSettingsRetrieveResponse =
   V2CoursesVideoSettingsRetrieveResponses[keyof V2CoursesVideoSettingsRetrieveResponses];
+
+export type V2CoursesVideoUsagesRetrieveData = {
+  body?: never;
+  path: {
+    /**
+     * Key of the course, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+    /**
+     * Identifier of the video in the video store, as set on the video components that play it.
+     */
+    edx_video_id: string;
+  };
+  query?: never;
+  url: "/api/authoring/v2/courses/{course_key}/video_usages/{edx_video_id}/";
+};
+
+export type V2CoursesVideoUsagesRetrieveErrors = {
+  /**
+   * The request carries no accepted credentials. Send a JSON Web Token in the Authorization header as 'JWT <token>' (the OAuth2 access token endpoint issues one when the token request sets token_type=jwt), or the session cookie of a signed-in Studio user. OAuth2 access tokens sent as 'Bearer <token>' are not accepted.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course's files.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V2CoursesVideoUsagesRetrieveError =
+  V2CoursesVideoUsagesRetrieveErrors[keyof V2CoursesVideoUsagesRetrieveErrors];
+
+export type V2CoursesVideoUsagesRetrieveResponses = {
+  /**
+   * The places the video is used; an empty list when it is used nowhere.
+   */
+  200: CourseVideoUsage;
+};
+
+export type V2CoursesVideoUsagesRetrieveResponse =
+  V2CoursesVideoUsagesRetrieveResponses[keyof V2CoursesVideoUsagesRetrieveResponses];
+
+export type V2CoursesVideosArchiveCreateData = {
+  body: VideoArchiveRequest;
+  path: {
+    /**
+     * Key of the course, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/authoring/v2/courses/{course_key}/videos_archive/";
+};
+
+export type V2CoursesVideosArchiveCreateErrors = {
+  /**
+   * The request body is malformed, or names an address that is not one of the course's video files or that the server may not fetch. Nothing is fetched.
+   */
+  400: ErrorResponse;
+  /**
+   * The request carries no accepted credentials. Send a JSON Web Token in the Authorization header as 'JWT <token>' (the OAuth2 access token endpoint issues one when the token request sets token_type=jwt), or the session cookie of a signed-in Studio user, together with the CSRF token in the X-CSRFToken header. OAuth2 access tokens sent as 'Bearer <token>' are not accepted.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester may not view this course's files, or a request made with a session did not send the CSRF token.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+  /**
+   * The Accept header does not admit application/json. Errors are sent as JSON, so a request for the archive sends 'Accept: application/zip, application/json', or no Accept header. Nothing is fetched.
+   */
+  406: ErrorResponse;
+  /**
+   * The request body is not JSON. Nothing is fetched.
+   */
+  415: ErrorResponse;
+  /**
+   * The requester has made too many archive requests recently. The Retry-After header gives the number of seconds to wait.
+   */
+  429: ErrorResponse;
+};
+
+export type V2CoursesVideosArchiveCreateError =
+  V2CoursesVideosArchiveCreateErrors[keyof V2CoursesVideosArchiveCreateErrors];
+
+export type V2CoursesVideosArchiveCreateResponses = {
+  /**
+   * A zip archive holding one entry per requested video, in request order, sent as an attachment named '<course key>_videos.zip'. The archive is streamed while the videos are fetched; if fetching a video fails part way, the transfer stops and the archive received is incomplete.
+   */
+  200: Blob | File;
+};
+
+export type V2CoursesVideosArchiveCreateResponse =
+  V2CoursesVideosArchiveCreateResponses[keyof V2CoursesVideosArchiveCreateResponses];
+
+export type V2HelpUrlsRetrieveData = {
+  body?: never;
+  path?: never;
+  query?: never;
+  url: "/api/authoring/v2/help_urls/";
+};
+
+export type V2HelpUrlsRetrieveErrors = {
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+};
+
+export type V2HelpUrlsRetrieveError =
+  V2HelpUrlsRetrieveErrors[keyof V2HelpUrlsRetrieveErrors];
+
+export type V2HelpUrlsRetrieveResponses = {
+  /**
+   * The documentation link of each Studio page, keyed by help token.
+   */
+  200: {
+    [key: string]: string;
+  };
+};
+
+export type V2HelpUrlsRetrieveResponse =
+  V2HelpUrlsRetrieveResponses[keyof V2HelpUrlsRetrieveResponses];
 
 export type V3CoursesDetailsRetrieveData = {
   body?: never;
@@ -1590,11 +4209,60 @@ export type V3CoursesDetailsUpdateResponses = {
 export type V3CoursesDetailsUpdateResponse =
   V3CoursesDetailsUpdateResponses[keyof V3CoursesDetailsUpdateResponses];
 
-export type V3CoursesGradingPartialUpdateData = {
-  body?: PatchedauthoringGradingCourseGradingV0;
+export type V3CoursesGradingRetrieveData = {
+  body?: never;
   path: {
     /**
-     * OEP-68 course key (e.g. course-v1:org+course+run).
+     * Key of the course, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: {
+    /**
+     * Set to full to add the graded subsections per assignment type, the default letter grade names, and the credit and proctoring context. Omit it for the policy alone.
+     */
+    view?: "full";
+  };
+  url: "/api/authoring/v3/courses/{course_key}/grading/";
+};
+
+export type V3CoursesGradingRetrieveErrors = {
+  /**
+   * The view parameter has an unknown value.
+   */
+  400: ErrorResponse;
+  /**
+   * The requester is not authenticated.
+   */
+  401: ErrorResponse;
+  /**
+   * The requester cannot view the grading settings of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * The course does not exist.
+   */
+  404: ErrorResponse;
+};
+
+export type V3CoursesGradingRetrieveError =
+  V3CoursesGradingRetrieveErrors[keyof V3CoursesGradingRetrieveErrors];
+
+export type V3CoursesGradingRetrieveResponses = {
+  /**
+   * The grading policy, with the grading page's context fields added when view=full.
+   */
+  200: AuthoringGradingCourseGradingReadV3;
+};
+
+export type V3CoursesGradingRetrieveResponse =
+  V3CoursesGradingRetrieveResponses[keyof V3CoursesGradingRetrieveResponses];
+
+export type V3CoursesGradingPartialUpdateData = {
+  body?: PatchedauthoringGradingCourseGradingUpdateV3;
+  path: {
+    /**
+     * Key of the course, for example course-v1:edX+DemoX+Demo_Course.
      */
     course_key: string;
   };
@@ -1604,24 +4272,31 @@ export type V3CoursesGradingPartialUpdateData = {
 
 export type V3CoursesGradingPartialUpdateErrors = {
   /**
+   * The body is not a valid grading policy update.
+   */
+  400: ErrorResponse;
+  /**
    * The requester is not authenticated.
    */
-  401: unknown;
+  401: ErrorResponse;
   /**
-   * The requester cannot access the specified course.
+   * The requester cannot edit the grading settings of this course.
    */
-  403: unknown;
+  403: ErrorResponse;
   /**
-   * The requested course does not exist.
+   * The course does not exist.
    */
-  404: unknown;
+  404: ErrorResponse;
 };
+
+export type V3CoursesGradingPartialUpdateError =
+  V3CoursesGradingPartialUpdateErrors[keyof V3CoursesGradingPartialUpdateErrors];
 
 export type V3CoursesGradingPartialUpdateResponses = {
   /**
-   * Grading settings updated successfully.
+   * The grading policy as stored after the update.
    */
-  200: AuthoringGradingCourseGradingV0;
+  200: AuthoringGradingCourseGradingV3;
 };
 
 export type V3CoursesGradingPartialUpdateResponse =
@@ -1765,529 +4440,411 @@ export type V4CoursesRetrieveResponses = {
 export type V4CoursesRetrieveResponse =
   V4CoursesRetrieveResponses[keyof V4CoursesRetrieveResponses];
 
-export type V1XblockCreateData = {
-  body?: Xblock;
-  path?: never;
-  query?: never;
-  url: "/api/contentstore/v1/xblock/";
-};
-
-export type V1XblockCreateErrors = {
-  /**
-   * Request body failed validation.
-   */
-  400: unknown;
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this xblock's course.
-   */
-  403: unknown;
-  /**
-   * The requested xblock does not exist.
-   */
-  404: unknown;
-  /**
-   * Requested representation is not available (e.g. non-JSON ``Accept``).
-   */
-  406: unknown;
-};
-
-export type V1XblockCreateResponses = {
-  /**
-   * The xblock was created successfully.
-   */
-  200: Xblock;
-};
-
-export type V1XblockCreateResponse =
-  V1XblockCreateResponses[keyof V1XblockCreateResponses];
-
-export type V1XblockDestroyData = {
+export type ApiCohortsV2CoursesCohortSettingsRetrieveData = {
   body?: never;
   path: {
     /**
-     * Usage key identifying the xblock (e.g. ``block-v1:edX+DemoX+Demo_Course+type@vertical+block@abcd``). Also accepts legacy ``i4x://`` locators.
-     */
-    usage_key_string: string;
-  };
-  query?: never;
-  url: "/api/contentstore/v1/xblock/{usage_key_string}/";
-};
-
-export type V1XblockDestroyErrors = {
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this xblock's course.
-   */
-  403: unknown;
-  /**
-   * The requested xblock does not exist.
-   */
-  404: unknown;
-  /**
-   * Requested representation is not available (e.g. non-JSON ``Accept``).
-   */
-  406: unknown;
-};
-
-export type V1XblockDestroyResponses = {
-  /**
-   * The xblock was deleted successfully.
-   */
-  200: unknown;
-};
-
-export type V1XblockRetrieveData = {
-  body?: never;
-  path: {
-    /**
-     * Usage key identifying the xblock (e.g. ``block-v1:edX+DemoX+Demo_Course+type@vertical+block@abcd``). Also accepts legacy ``i4x://`` locators.
-     */
-    usage_key_string: string;
-  };
-  query?: {
-    /**
-     * **Legacy pass-through** (v0/v1 semantics). Selects a *type* of response rather than a subset of top-level keys:
-     * * ``fields=graderType`` — return the grader-type value directly
-     * * ``fields=ancestorInfo`` — return concise ancestor info
-     * * ``fields=customReadToken`` — include parent + children on the response
-     * Note: this is **not** the ADR 0036 ``?fields=`` CSV subset convention. New callers should use ``?view=minimal`` instead.
-     *
-     * @deprecated
-     */
-    fields?: string;
-    /**
-     * ADR 0036 response preset. ``minimal`` drops heavy/contextual xblock fields (``data``, ``metadata``, ``fields``, ``student_view_data``, ``edited_on``, ``published`` …) and keeps only the structural fields (``id``, ``display_name``, ``category``, ``children``, ``has_children``, ``studio_url``). Omit the parameter to receive the full xblock response.
-     */
-    view?: "minimal";
-  };
-  url: "/api/contentstore/v1/xblock/{usage_key_string}/";
-};
-
-export type V1XblockRetrieveErrors = {
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this xblock's course.
-   */
-  403: unknown;
-  /**
-   * The requested xblock does not exist.
-   */
-  404: unknown;
-  /**
-   * Requested representation is not available (e.g. non-JSON ``Accept``).
-   */
-  406: unknown;
-};
-
-export type V1XblockRetrieveResponses = {
-  /**
-   * The xblock representation.
-   */
-  200: Xblock;
-};
-
-export type V1XblockRetrieveResponse =
-  V1XblockRetrieveResponses[keyof V1XblockRetrieveResponses];
-
-export type V1XblockPartialUpdateData = {
-  body?: PatchedXblock;
-  path: {
-    /**
-     * Usage key identifying the xblock (e.g. ``block-v1:edX+DemoX+Demo_Course+type@vertical+block@abcd``). Also accepts legacy ``i4x://`` locators.
-     */
-    usage_key_string: string;
-  };
-  query?: never;
-  url: "/api/contentstore/v1/xblock/{usage_key_string}/";
-};
-
-export type V1XblockPartialUpdateErrors = {
-  /**
-   * Request body failed validation.
-   */
-  400: unknown;
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this xblock's course.
-   */
-  403: unknown;
-  /**
-   * The requested xblock does not exist.
-   */
-  404: unknown;
-  /**
-   * Requested representation is not available (e.g. non-JSON ``Accept``).
-   */
-  406: unknown;
-};
-
-export type V1XblockPartialUpdateResponses = {
-  /**
-   * The xblock was updated successfully.
-   */
-  200: Xblock;
-};
-
-export type V1XblockPartialUpdateResponse =
-  V1XblockPartialUpdateResponses[keyof V1XblockPartialUpdateResponses];
-
-export type V1XblockUpdateData = {
-  body?: Xblock;
-  path: {
-    /**
-     * Usage key identifying the xblock (e.g. ``block-v1:edX+DemoX+Demo_Course+type@vertical+block@abcd``). Also accepts legacy ``i4x://`` locators.
-     */
-    usage_key_string: string;
-  };
-  query?: never;
-  url: "/api/contentstore/v1/xblock/{usage_key_string}/";
-};
-
-export type V1XblockUpdateErrors = {
-  /**
-   * Request body failed validation.
-   */
-  400: unknown;
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this xblock's course.
-   */
-  403: unknown;
-  /**
-   * The requested xblock does not exist.
-   */
-  404: unknown;
-  /**
-   * Requested representation is not available (e.g. non-JSON ``Accept``).
-   */
-  406: unknown;
-};
-
-export type V1XblockUpdateResponses = {
-  /**
-   * The xblock was updated successfully.
-   */
-  200: Xblock;
-};
-
-export type V1XblockUpdateResponse =
-  V1XblockUpdateResponses[keyof V1XblockUpdateResponses];
-
-export type V3AuthoringGradingPartialUpdateData = {
-  body?: PatchedauthoringGradingCourseGradingV0;
-  path: {
-    /**
-     * OEP-68 course key (e.g. course-v1:org+course+run).
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
      */
     course_key: string;
   };
   query?: never;
-  url: "/api/contentstore/v3/authoring_grading/{course_key}/";
+  url: "/api/cohorts/v2/courses/{course_key}/cohort_settings/";
 };
 
-export type V3AuthoringGradingPartialUpdateErrors = {
+export type ApiCohortsV2CoursesCohortSettingsRetrieveErrors = {
   /**
-   * The requester is not authenticated.
+   * Authentication credentials were not provided or are not valid.
    */
-  401: unknown;
+  401: ErrorResponse;
   /**
-   * The requester cannot access the specified course.
+   * The caller may not perform this action on the cohorts of this course.
    */
-  403: unknown;
+  403: ErrorResponse;
   /**
-   * The requested course does not exist.
+   * No such course.
    */
-  404: unknown;
+  404: ErrorResponse;
 };
 
-export type V3AuthoringGradingPartialUpdateResponses = {
-  /**
-   * Grading settings updated successfully.
-   */
-  200: AuthoringGradingCourseGradingV0;
+export type ApiCohortsV2CoursesCohortSettingsRetrieveError =
+  ApiCohortsV2CoursesCohortSettingsRetrieveErrors[keyof ApiCohortsV2CoursesCohortSettingsRetrieveErrors];
+
+export type ApiCohortsV2CoursesCohortSettingsRetrieveResponses = {
+  200: CohortSettings;
 };
 
-export type V3AuthoringGradingPartialUpdateResponse =
-  V3AuthoringGradingPartialUpdateResponses[keyof V3AuthoringGradingPartialUpdateResponses];
+export type ApiCohortsV2CoursesCohortSettingsRetrieveResponse =
+  ApiCohortsV2CoursesCohortSettingsRetrieveResponses[keyof ApiCohortsV2CoursesCohortSettingsRetrieveResponses];
 
-export type V3CourseDetailsRetrieveData = {
-  body?: never;
+export type ApiCohortsV2CoursesCohortSettingsUpdateData = {
+  body: CohortSettingsWritable;
   path: {
     /**
-     * Course ID
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
      */
-    course_id: string;
-  };
-  query?: {
-    /**
-     * ADR 0036 explicit field selection. Comma-separated list of top-level keys to include in the response (e.g. ``course_id,title,start_date``). When combined with ``?view=``, the preset is applied first and ``?fields=`` is applied to the result. Unknown keys are silently skipped.
-     */
-    fields?: string;
-    /**
-     * ADR 0036 response preset. ``minimal`` drops heavy fields (overview, syllabus, description, instructor_info, learning_info, banner/video assets, license) leaving only identification, schedule, and flags. Omit the parameter to receive the full response.
-     */
-    view?: "minimal";
-  };
-  url: "/api/contentstore/v3/course_details/{course_id}/";
-};
-
-export type V3CourseDetailsRetrieveErrors = {
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester cannot access the specified course.
-   */
-  403: unknown;
-  /**
-   * The requested course does not exist.
-   */
-  404: unknown;
-};
-
-export type V3CourseDetailsRetrieveResponses = {
-  /**
-   * Course details retrieved successfully. The schema below is the full default response; when ``?view=minimal`` and/or ``?fields=`` is supplied, the response contains a subset of these top-level keys (see ADR 0036).
-   */
-  200: CourseDetails;
-};
-
-export type V3CourseDetailsRetrieveResponse =
-  V3CourseDetailsRetrieveResponses[keyof V3CourseDetailsRetrieveResponses];
-
-export type V3CourseDetailsUpdateData = {
-  body: CourseDetailsWritable;
-  path: {
-    /**
-     * Course ID
-     */
-    course_id: string;
+    course_key: string;
   };
   query?: never;
-  url: "/api/contentstore/v3/course_details/{course_id}/";
+  url: "/api/cohorts/v2/courses/{course_key}/cohort_settings/";
 };
 
-export type V3CourseDetailsUpdateErrors = {
+export type ApiCohortsV2CoursesCohortSettingsUpdateErrors = {
   /**
-   * Bad request — invalid data.
+   * Invalid payload.
    */
-  400: unknown;
+  400: ErrorResponse;
   /**
-   * The requester is not authenticated.
+   * Authentication credentials were not provided or are not valid.
    */
-  401: unknown;
+  401: ErrorResponse;
   /**
-   * The requester cannot access the specified course.
+   * The caller may not perform this action on the cohorts of this course.
    */
-  403: unknown;
+  403: ErrorResponse;
   /**
-   * The requested course does not exist.
+   * No such course.
    */
-  404: unknown;
+  404: ErrorResponse;
 };
 
-export type V3CourseDetailsUpdateResponses = {
-  /**
-   * Course details updated successfully.
-   */
-  200: CourseDetails;
+export type ApiCohortsV2CoursesCohortSettingsUpdateError =
+  ApiCohortsV2CoursesCohortSettingsUpdateErrors[keyof ApiCohortsV2CoursesCohortSettingsUpdateErrors];
+
+export type ApiCohortsV2CoursesCohortSettingsUpdateResponses = {
+  200: CohortSettings;
 };
 
-export type V3CourseDetailsUpdateResponse =
-  V3CourseDetailsUpdateResponses[keyof V3CourseDetailsUpdateResponses];
+export type ApiCohortsV2CoursesCohortSettingsUpdateResponse =
+  ApiCohortsV2CoursesCohortSettingsUpdateResponses[keyof ApiCohortsV2CoursesCohortSettingsUpdateResponses];
 
-export type V3HomeRetrieveLegacyData = {
+export type ApiCohortsV2CoursesCohortsListData = {
   body?: never;
-  path?: never;
-  query?: {
+  path: {
     /**
-     * ADR 0036 explicit field selection. Comma-separated list of top-level keys to include in the response (e.g. ``courses,libraries,studio_name``). Omit for the full response. Unknown keys are silently skipped.
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
      */
-    fields?: string;
-    /**
-     * Filter by course org
-     */
-    org?: string;
+    course_key: string;
   };
-  url: "/api/contentstore/v3/home/";
-};
-
-export type V3HomeRetrieveLegacyResponses = {
-  200: StudioHome;
-};
-
-export type V3HomeRetrieveLegacyResponse =
-  V3HomeRetrieveLegacyResponses[keyof V3HomeRetrieveLegacyResponses];
-
-export type V3HomeCoursesRetrieveLegacyData = {
-  body?: never;
-  path?: never;
   query?: {
     /**
-     * Query param to filter by course org
-     */
-    org?: string;
-  };
-  url: "/api/contentstore/v3/home/courses/";
-};
-
-export type V3HomeCoursesRetrieveLegacyErrors = {
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-};
-
-export type V3HomeCoursesRetrieveLegacyResponses = {
-  200: CourseHomeTab;
-};
-
-export type V3HomeCoursesRetrieveLegacyResponse =
-  V3HomeCoursesRetrieveLegacyResponses[keyof V3HomeCoursesRetrieveLegacyResponses];
-
-export type V3HomeLibrariesRetrieveLegacyData = {
-  body?: never;
-  path?: never;
-  query?: {
-    /**
-     * Query param to filter by migrated status of library. If present (true or false), it will filter by migration status else it will return all legacy libraries.
-     */
-    is_migrated?: boolean;
-    /**
-     * Query param to filter by course org
-     */
-    org?: string;
-  };
-  url: "/api/contentstore/v3/home/libraries/";
-};
-
-export type V3HomeLibrariesRetrieveLegacyErrors = {
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-};
-
-export type V3HomeLibrariesRetrieveLegacyResponses = {
-  200: LibraryTab;
-};
-
-export type V3HomeLibrariesRetrieveLegacyResponse =
-  V3HomeLibrariesRetrieveLegacyResponses[keyof V3HomeLibrariesRetrieveLegacyResponses];
-
-export type V4HomeCoursesRetrieveData = {
-  body?: never;
-  path?: never;
-  query?: {
-    /**
-     * Filter to active courses only
-     */
-    active_only?: string;
-    /**
-     * Filter to archived courses only
-     */
-    archived_only?: string;
-    /**
-     * Deprecated alias for 'ordering' (ADR 0033). Use 'ordering' instead.
-     *
-     * @deprecated
-     */
-    order?: string;
-    /**
-     * Order by course field: display_name, org, number, or run (ADR 0033 standard parameter).
+     * Field to order by; prefix with '-' to reverse. One of: name, id. Defaults to name.
      */
     ordering?: string;
     /**
-     * Filter by course org
+     * A page number within the paginated result set.
      */
-    org?: string;
+    page?: number;
     /**
-     * Page number for pagination
+     * Number of results to return per page.
      */
-    page?: string;
-    /**
-     * Number of courses per page (default 10, max 100)
-     */
-    page_size?: string;
-    /**
-     * Filter by course name, org, or number
-     */
-    search?: string;
+    page_size?: number;
   };
-  url: "/api/contentstore/v4/home/courses/";
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/";
 };
 
-export type V4HomeCoursesRetrieveErrors = {
+export type ApiCohortsV2CoursesCohortsListErrors = {
   /**
-   * The requester is not authenticated.
+   * Unsupported ordering field.
    */
-  401: unknown;
-};
-
-export type V4HomeCoursesRetrieveResponses = {
+  400: ErrorResponse;
   /**
-   * Paginated course list retrieved successfully.
+   * Authentication credentials were not provided or are not valid.
    */
-  200: PaginatedV4HomeCoursesResponse;
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course.
+   */
+  404: ErrorResponse;
 };
 
-export type V4HomeCoursesRetrieveResponse =
-  V4HomeCoursesRetrieveResponses[keyof V4HomeCoursesRetrieveResponses];
+export type ApiCohortsV2CoursesCohortsListError =
+  ApiCohortsV2CoursesCohortsListErrors[keyof ApiCohortsV2CoursesCohortsListErrors];
 
-export type ApiEnrollmentV2CourseRetrieveData = {
+export type ApiCohortsV2CoursesCohortsListResponses = {
+  200: PaginatedCohortList;
+};
+
+export type ApiCohortsV2CoursesCohortsListResponse =
+  ApiCohortsV2CoursesCohortsListResponses[keyof ApiCohortsV2CoursesCohortsListResponses];
+
+export type ApiCohortsV2CoursesCohortsCreateData = {
+  body: CohortWritable;
+  path: {
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/";
+};
+
+export type ApiCohortsV2CoursesCohortsCreateErrors = {
+  /**
+   * Invalid payload, or the cohort name is taken. Nothing is created.
+   */
+  400: ErrorResponse;
+  /**
+   * Authentication credentials were not provided or are not valid.
+   */
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course.
+   */
+  404: ErrorResponse;
+};
+
+export type ApiCohortsV2CoursesCohortsCreateError =
+  ApiCohortsV2CoursesCohortsCreateErrors[keyof ApiCohortsV2CoursesCohortsCreateErrors];
+
+export type ApiCohortsV2CoursesCohortsCreateResponses = {
+  201: Cohort;
+};
+
+export type ApiCohortsV2CoursesCohortsCreateResponse =
+  ApiCohortsV2CoursesCohortsCreateResponses[keyof ApiCohortsV2CoursesCohortsCreateResponses];
+
+export type ApiCohortsV2CoursesCohortsRetrieveData = {
   body?: never;
   path: {
     /**
-     * Course ID (e.g. course-v1:org+course+run).
+     * Identifier of the cohort.
      */
-    course_id: string;
+    cohort_id: number;
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/";
+};
+
+export type ApiCohortsV2CoursesCohortsRetrieveErrors = {
+  /**
+   * Authentication credentials were not provided or are not valid.
+   */
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course, or no such cohort in it.
+   */
+  404: ErrorResponse;
+};
+
+export type ApiCohortsV2CoursesCohortsRetrieveError =
+  ApiCohortsV2CoursesCohortsRetrieveErrors[keyof ApiCohortsV2CoursesCohortsRetrieveErrors];
+
+export type ApiCohortsV2CoursesCohortsRetrieveResponses = {
+  200: Cohort;
+};
+
+export type ApiCohortsV2CoursesCohortsRetrieveResponse =
+  ApiCohortsV2CoursesCohortsRetrieveResponses[keyof ApiCohortsV2CoursesCohortsRetrieveResponses];
+
+export type ApiCohortsV2CoursesCohortsPartialUpdateData = {
+  body?: PatchedCohortUpdateWritable;
+  path: {
+    /**
+     * Identifier of the cohort.
+     */
+    cohort_id: number;
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/";
+};
+
+export type ApiCohortsV2CoursesCohortsPartialUpdateErrors = {
+  /**
+   * Invalid payload, the cohort name is taken, or the change would leave the course without a random cohort. Nothing is changed.
+   */
+  400: ErrorResponse;
+  /**
+   * Authentication credentials were not provided or are not valid.
+   */
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course, or no such cohort in it.
+   */
+  404: ErrorResponse;
+};
+
+export type ApiCohortsV2CoursesCohortsPartialUpdateError =
+  ApiCohortsV2CoursesCohortsPartialUpdateErrors[keyof ApiCohortsV2CoursesCohortsPartialUpdateErrors];
+
+export type ApiCohortsV2CoursesCohortsPartialUpdateResponses = {
+  200: Cohort;
+};
+
+export type ApiCohortsV2CoursesCohortsPartialUpdateResponse =
+  ApiCohortsV2CoursesCohortsPartialUpdateResponses[keyof ApiCohortsV2CoursesCohortsPartialUpdateResponses];
+
+export type ApiCohortsV2CoursesCohortsUsersListData = {
+  body?: never;
+  path: {
+    /**
+     * Identifier of the cohort.
+     */
+    cohort_id: number;
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
   };
   query?: {
     /**
-     * If '1', include expired enrollment modes in the response.
+     * A page number within the paginated result set.
      */
-    include_expired?: string;
+    page?: number;
+    /**
+     * Number of results to return per page.
+     */
+    page_size?: number;
   };
-  url: "/api/enrollment/v2/course/{course_id}";
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/";
 };
 
-export type ApiEnrollmentV2CourseRetrieveErrors = {
+export type ApiCohortsV2CoursesCohortsUsersListErrors = {
   /**
-   * Invalid request data or parameters.
+   * Authentication credentials were not provided or are not valid.
    */
-  400: unknown;
+  401: ErrorResponse;
   /**
-   * The requested resource does not exist.
+   * The caller may not perform this action on the cohorts of this course.
    */
-  404: unknown;
+  403: ErrorResponse;
+  /**
+   * No such course, or no such cohort in it.
+   */
+  404: ErrorResponse;
 };
 
-export type ApiEnrollmentV2CourseRetrieveResponses = {
-  /**
-   * Course enrollment details retrieved successfully.
-   */
-  200: EnrollmentCourse;
+export type ApiCohortsV2CoursesCohortsUsersListError =
+  ApiCohortsV2CoursesCohortsUsersListErrors[keyof ApiCohortsV2CoursesCohortsUsersListErrors];
+
+export type ApiCohortsV2CoursesCohortsUsersListResponses = {
+  200: PaginatedCohortMemberList;
 };
 
-export type ApiEnrollmentV2CourseRetrieveResponse =
-  ApiEnrollmentV2CourseRetrieveResponses[keyof ApiEnrollmentV2CourseRetrieveResponses];
+export type ApiCohortsV2CoursesCohortsUsersListResponse =
+  ApiCohortsV2CoursesCohortsUsersListResponses[keyof ApiCohortsV2CoursesCohortsUsersListResponses];
+
+export type ApiCohortsV2CoursesCohortsUsersCreateData = {
+  body: CohortMembershipRequest;
+  path: {
+    /**
+     * Identifier of the cohort.
+     */
+    cohort_id: number;
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+  };
+  query?: never;
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/";
+};
+
+export type ApiCohortsV2CoursesCohortsUsersCreateErrors = {
+  /**
+   * No usernames supplied.
+   */
+  400: ErrorResponse;
+  /**
+   * Authentication credentials were not provided or are not valid.
+   */
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course, or no such cohort in it.
+   */
+  404: ErrorResponse;
+};
+
+export type ApiCohortsV2CoursesCohortsUsersCreateError =
+  ApiCohortsV2CoursesCohortsUsersCreateErrors[keyof ApiCohortsV2CoursesCohortsUsersCreateErrors];
+
+export type ApiCohortsV2CoursesCohortsUsersCreateResponses = {
+  200: CohortMembershipResult;
+};
+
+export type ApiCohortsV2CoursesCohortsUsersCreateResponse =
+  ApiCohortsV2CoursesCohortsUsersCreateResponses[keyof ApiCohortsV2CoursesCohortsUsersCreateResponses];
+
+export type ApiCohortsV2CoursesCohortsUsersDestroyData = {
+  body?: never;
+  path: {
+    /**
+     * Identifier of the cohort.
+     */
+    cohort_id: number;
+    /**
+     * Course key, for example course-v1:edX+DemoX+Demo_Course.
+     */
+    course_key: string;
+    /**
+     * Username of the learner to remove.
+     */
+    username: string;
+  };
+  query?: never;
+  url: "/api/cohorts/v2/courses/{course_key}/cohorts/{cohort_id}/users/{username}/";
+};
+
+export type ApiCohortsV2CoursesCohortsUsersDestroyErrors = {
+  /**
+   * Learner is not a member of this cohort.
+   */
+  400: ErrorResponse;
+  /**
+   * Authentication credentials were not provided or are not valid.
+   */
+  401: ErrorResponse;
+  /**
+   * The caller may not perform this action on the cohorts of this course.
+   */
+  403: ErrorResponse;
+  /**
+   * No such course, cohort or learner.
+   */
+  404: ErrorResponse;
+};
+
+export type ApiCohortsV2CoursesCohortsUsersDestroyError =
+  ApiCohortsV2CoursesCohortsUsersDestroyErrors[keyof ApiCohortsV2CoursesCohortsUsersDestroyErrors];
+
+export type ApiCohortsV2CoursesCohortsUsersDestroyResponses = {
+  /**
+   * Learner removed.
+   */
+  204: void;
+};
+
+export type ApiCohortsV2CoursesCohortsUsersDestroyResponse =
+  ApiCohortsV2CoursesCohortsUsersDestroyResponses[keyof ApiCohortsV2CoursesCohortsUsersDestroyResponses];
 
 export type ApiEnrollmentV2CoursesRetrieveData = {
   body?: never;
@@ -2399,76 +4956,6 @@ export type ApiEnrollmentV2EnrollmentCreateResponses = {
 
 export type ApiEnrollmentV2EnrollmentCreateResponse =
   ApiEnrollmentV2EnrollmentCreateResponses[keyof ApiEnrollmentV2EnrollmentCreateResponses];
-
-export type ApiEnrollmentV2EnrollmentRetrieveData = {
-  body?: never;
-  path: {
-    /**
-     * Course ID (e.g. course-v1:org+course+run).
-     */
-    course_id: string;
-  };
-  query?: never;
-  url: "/api/enrollment/v2/enrollment/{course_id}";
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieveErrors = {
-  /**
-   * Invalid request data or parameters.
-   */
-  400: unknown;
-  /**
-   * The requested resource does not exist.
-   */
-  404: unknown;
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieveResponses = {
-  /**
-   * Enrollment retrieved successfully (or empty body if no enrollment).
-   */
-  200: CourseEnrollment;
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieveResponse =
-  ApiEnrollmentV2EnrollmentRetrieveResponses[keyof ApiEnrollmentV2EnrollmentRetrieveResponses];
-
-export type ApiEnrollmentV2EnrollmentRetrieve2Data = {
-  body?: never;
-  path: {
-    /**
-     * Course ID (e.g. course-v1:org+course+run).
-     */
-    course_id: string;
-    /**
-     * Username of the user.
-     */
-    username: string;
-  };
-  query?: never;
-  url: "/api/enrollment/v2/enrollment/{username},{course_id}";
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieve2Errors = {
-  /**
-   * Invalid request data or parameters.
-   */
-  400: unknown;
-  /**
-   * The requested resource does not exist.
-   */
-  404: unknown;
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieve2Responses = {
-  /**
-   * Enrollment retrieved successfully (or empty body if no enrollment).
-   */
-  200: CourseEnrollment;
-};
-
-export type ApiEnrollmentV2EnrollmentRetrieve2Response =
-  ApiEnrollmentV2EnrollmentRetrieve2Responses[keyof ApiEnrollmentV2EnrollmentRetrieve2Responses];
 
 export type ApiEnrollmentV2EnrollmentEnrollmentAllowedDestroyData = {
   body?: never;
@@ -2650,79 +5137,6 @@ export type ApiEnrollmentV2EnrollmentUnenrollCreateResponses = {
 
 export type ApiEnrollmentV2EnrollmentUnenrollCreateResponse =
   ApiEnrollmentV2EnrollmentUnenrollCreateResponses[keyof ApiEnrollmentV2EnrollmentUnenrollCreateResponses];
-
-export type ApiEnrollmentV2EnrollmentsListLegacyData = {
-  body?: never;
-  path?: never;
-  query?: {
-    /**
-     * Deprecated alias for 'course_key' (ADR 0033). Use 'course_key' instead.
-     *
-     * @deprecated
-     */
-    course_id?: string;
-    /**
-     * Deprecated alias for 'course_keys' (ADR 0033). Use 'course_keys' instead.
-     *
-     * @deprecated
-     */
-    course_ids?: string;
-    /**
-     * Filter to enrollments for this course (OEP-68).
-     */
-    course_key?: string;
-    /**
-     * Comma-separated list of course keys (OEP-68).
-     */
-    course_keys?: string;
-    /**
-     * Comma-separated list of emails.
-     */
-    email?: string;
-    /**
-     * Order results by one of: created, -created, id, -id (ADR 0033 §3).
-     */
-    ordering?: string;
-    /**
-     * Page number to retrieve. Default 1.
-     */
-    page?: string;
-    /**
-     * Items per page (default 10, max 100).
-     */
-    page_size?: string;
-    /**
-     * Comma-separated list of usernames.
-     */
-    username?: string;
-  };
-  url: "/api/enrollment/v2/enrollments";
-};
-
-export type ApiEnrollmentV2EnrollmentsListLegacyErrors = {
-  /**
-   * Invalid request data or parameters.
-   */
-  400: unknown;
-  /**
-   * The requester is not authenticated.
-   */
-  401: unknown;
-  /**
-   * The requester does not have permission for this operation.
-   */
-  403: unknown;
-};
-
-export type ApiEnrollmentV2EnrollmentsListLegacyResponses = {
-  /**
-   * Paginated list of course enrollments.
-   */
-  200: PaginatedCourseEnrollmentsApiListList;
-};
-
-export type ApiEnrollmentV2EnrollmentsListLegacyResponse =
-  ApiEnrollmentV2EnrollmentsListLegacyResponses[keyof ApiEnrollmentV2EnrollmentsListLegacyResponses];
 
 export type ApiEnrollmentV2EnrollmentsListData = {
   body?: never;

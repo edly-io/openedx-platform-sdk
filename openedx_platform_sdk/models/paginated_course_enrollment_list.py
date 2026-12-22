@@ -6,8 +6,6 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..types import UNSET, Unset
-
 if TYPE_CHECKING:
     from ..models.course_enrollment import CourseEnrollment
 
@@ -19,50 +17,57 @@ T = TypeVar("T", bound="PaginatedCourseEnrollmentList")
 class PaginatedCourseEnrollmentList:
     """
     Attributes:
+        next_ (None | str):  Example: http://api.example.org/accounts/?page=4.
+        previous (None | str):  Example: http://api.example.org/accounts/?page=2.
         count (int):  Example: 123.
+        num_pages (int): Number of pages the results are divided into. Example: 13.
+        current_page (int): Number of the page returned, starting at 1. Example: 4.
+        start (int): Zero-based index of the first result on this page. Example: 30.
         results (list[CourseEnrollment]):
-        next_ (None | str | Unset):  Example: http://api.example.org/accounts/?page=4.
-        previous (None | str | Unset):  Example: http://api.example.org/accounts/?page=2.
     """
 
+    next_: None | str
+    previous: None | str
     count: int
+    num_pages: int
+    current_page: int
+    start: int
     results: list[CourseEnrollment]
-    next_: None | str | Unset = UNSET
-    previous: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        next_: None | str
+        next_ = self.next_
+
+        previous: None | str
+        previous = self.previous
+
         count = self.count
+
+        num_pages = self.num_pages
+
+        current_page = self.current_page
+
+        start = self.start
 
         results = []
         for results_item_data in self.results:
             results_item = results_item_data.to_dict()
             results.append(results_item)
 
-        next_: None | str | Unset
-        if isinstance(self.next_, Unset):
-            next_ = UNSET
-        else:
-            next_ = self.next_
-
-        previous: None | str | Unset
-        if isinstance(self.previous, Unset):
-            previous = UNSET
-        else:
-            previous = self.previous
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "next": next_,
+                "previous": previous,
                 "count": count,
+                "num_pages": num_pages,
+                "current_page": current_page,
+                "start": start,
                 "results": results,
             }
         )
-        if next_ is not UNSET:
-            field_dict["next"] = next_
-        if previous is not UNSET:
-            field_dict["previous"] = previous
 
         return field_dict
 
@@ -71,7 +76,28 @@ class PaginatedCourseEnrollmentList:
         from ..models.course_enrollment import CourseEnrollment
 
         d = dict(src_dict)
+
+        def _parse_next_(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        next_ = _parse_next_(d.pop("next"))
+
+        def _parse_previous(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        previous = _parse_previous(d.pop("previous"))
+
         count = d.pop("count")
+
+        num_pages = d.pop("num_pages")
+
+        current_page = d.pop("current_page")
+
+        start = d.pop("start")
 
         results = []
         _results = d.pop("results")
@@ -80,29 +106,14 @@ class PaginatedCourseEnrollmentList:
 
             results.append(results_item)
 
-        def _parse_next_(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        next_ = _parse_next_(d.pop("next", UNSET))
-
-        def _parse_previous(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        previous = _parse_previous(d.pop("previous", UNSET))
-
         paginated_course_enrollment_list = cls(
-            count=count,
-            results=results,
             next_=next_,
             previous=previous,
+            count=count,
+            num_pages=num_pages,
+            current_page=current_page,
+            start=start,
+            results=results,
         )
 
         paginated_course_enrollment_list.additional_properties = d
